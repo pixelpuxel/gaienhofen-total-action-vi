@@ -44,7 +44,7 @@ float tile(float2 uv,float width,float fade){
 }
 float3 film(float3 c){
     float gray=dot(c,float3(.21,.72,.07));
-    c=lerp(float3(gray),c,1.27f);
+    c=lerp(gray.xxx,c,1.27f);
     c=(c-.43f)*1.103f+.431f;
     return saturate(c);
 }
