@@ -1,0 +1,15 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Mac/Build/
+*.app/
+*.zip
+.DS_Store
+Referenzen/
+Ansichten/
+*.xcworkspace/
+*.xcodeproj/
+.vscode/
+.idea/
+Content/See/M_See.uasset
