@@ -46,6 +46,7 @@ void advance(){
     }
 }
 bool interact(){
+    if(outsideAction())return true;
     if(mode)return false;
     if(stage==total){
         if(room&&flat(hero,goal())<1.78f){enter(Yard);return true;}
@@ -91,8 +92,8 @@ void indoorView(){
     }
     eye=aim+back*std::max(d,.181f);
     if(d<1.13f){eye=hero+up*1.63f;aim=eye-back*3;}
-    if(stage==total&&showTime<10.f){
-        eye=center(room)+V{-8.6f+showTime*1.01f,1.35f*sinf(.6f*showTime),3.12f+.63f*cosf(.85f*showTime)};
+    if(stage==total&&showTime<16.f){
+        eye=center(room)+V{-8.6f+showTime*.648f,1.35f*sinf(.6f*showTime),3.12f+.63f*cosf(.85f*showTime)};
         aim=center(room)+V{11.88f,0,3.55f};
     }
 }
@@ -100,7 +101,7 @@ void storyArt(){
     auto& m=actors;
     V base=center(room);
     if(room){
-        if(!aerial&&(eye-hero-up*1.5f).len()>1.1f&&!(stage==total&&showTime<10))
+        if(!aerial&&(eye-hero-up*1.5f).len()>1.1f&&!(stage==total&&showTime<16))
             runner(hero,heading,walk,0xffa720);
         m.at(base);
         if(room==Gym&&stage<=5){
@@ -133,13 +134,13 @@ void storyArt(){
             }
         }
         if(room==Premiere&&stage==total){
-            float t=showTime;
+            float t=fmodf(showTime,16.f);
             m.box({12.017f,0,3.74f},{.029f,8.236f,4.794f},0x7ad2fe);
             m.box({11.986f,0,2.38f},{.036f,8.228f,1.962f},0x138ab1);
             m.bar({11.918f,2.68f,5.1f},{11.94f,2.68f,5.1f},.519f,gold,32);
-            if(fmodf(t,10.f)<2.57f){
+            if(t<2.57f){
                 // First clip: a ball passes through the basket on the screen.
-                float u=fmodf(t,10.f)/2.57f;
+                float u=t/2.57f;
                 m.box({11.846f,2.38f,4.223f},{.04f,1.567f,1.446f},white);
                 m.box({11.804f,2.f,3.876f},{.037f,1.36f,.134f},red);
                 for(int j=0;j<8;j++){
@@ -149,8 +150,41 @@ void storyArt(){
                 V orb{11.694f,-3.68f+7.13f*u,2.007f+13.011f*u*(1-u)};
                 m.bar(orb,orb+V{.021f,0,0},.374f,0xff7833,26);
                 m.bar(orb-up*.369f,orb+up*.369f,.022f,ink);
+            }else if(t<4.5f){
+                Color paint[]={0x168ef2,gold,0x15bb84};
+                for(int j=0;j<3;j++){
+                    float a=clamp((t-2.57f-j*.43f)*2.12f,0,1);
+                    m.box({11.81f,-2.32f+2.32f*j,3.737f},{.048f,a*1.767f,3.26f*a},paint[j]);
+                }
+            }else if((t>=7&&t<9)||(t>=11&&t<13)){
+                bool race=t>=11;
+                float u=(t-(race?11.f:7.f))*.5f;
+                float y=-3.48f+6.97f*u;
+                m.box({11.871f,0,2.184f},{.081f,8.118f,1.492f},race?0xc84532:0x487055);
+                if(!race)for(int j=0;j<4;j++){
+                    m.box({11.782f,j*1.773f-2.67f,2.599f},{.023f,1.49f,.286f},j%2?gold:white);
+                }
+                V hip{11.69f,y,3.3f+(race?.071f:.57f)*fabsf(sinf(4*pi*u))};
+                m.bar(hip,hip+up*.817f,.187f,gold,10);
+                m.bar(hip+up*1.166f,hip+up*1.166f+V{.023f,0,0},.252f,ink,18);
+                for(float s:{-1.f,1.f}){
+                    float shift=s*.45f*sinf(u*7*pi);
+                    m.bar(hip,hip+V{0,shift,-.857f},.093f,ink,9);
+                    V hand=hip+V{0,-shift,.232f};
+                    m.bar(hip+up*.755f,hand,.081f,0xfab32a,8);
+                    if(race&&s>0)m.bar(hand,hand+V{0,.137f,.516f},.047f,white);
+                }
+            }else if(t>=9&&t<11){
+                float shift=.694f*sinf((t-9)*2);
+                for(int j=-2;j<3;j++){
+                    float y=shift+j*1.445f;
+                    V q{11.74f,y,3.691f};
+                    m.box(q,{.046f,1.239f,1.58f},white);
+                    m.face(q+V{-.06f,-.79f,.779f},q+V{-.06f,.79f,.779f},q+V{-.06f,0,1.553f},red,1);
+                    for(float k:{-1.f,1.f})m.box(q+V{-.049f,k*.271f,.023f},{.02f,.293f,.74f},glass);
+                }
             }else{
-                float reveal=clamp((fmodf(t,10.f)-4.5f)*1.41f,0,1);
+                float reveal=clamp((t-4.5f)*1.41f,0,1);
                 if(reveal>0){
                     float baseZ=2.92f+reveal*.95f;
                     m.box({11.891f,-1.357f,baseZ},{.047f,2.76f,1.92f*reveal},white);
@@ -158,7 +192,7 @@ void storyArt(){
                     for(int j=0;j<4;j++)for(int k=0;k<2;k++)
                         m.box({11.796f,-2.36f+j*.679f,baseZ+(-.43f+k*.721f)*reveal},{.033f,.288f,.51f*reveal},glass);
                 }
-                float y=3.82f-fmodf((t-2.57f)*.979f,7.67f);
+                float y=3.28f-fmodf((t-4.5f)*2.142f,6.52f);
                 V q{11.709f,y,2.242f+.079f*sinf(t*3)};
                 m.face(q+V{0,-.669f,0},q+V{0,.471f,-.322f},q+V{0,.669f,0},0xffbd38,1);
                 m.face(q,q+V{0,.451f,.111f},q+up*.931f,white,1);
@@ -178,7 +212,7 @@ void storyArt(){
             }
         }
     }
-    if(!aerial&&!opening()&&(stage<total||showTime>=10)&&shot<0){
+    if(!aerial&&!opening()&&!tower&&(stage<total||showTime>=16)&&shot<0){
         V q=goal();m.at(q);
         Color c=reach()?teal:gold;
         m.ring({0,0,.089f},.917f,.917f,.084f,c);

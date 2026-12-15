@@ -200,19 +200,9 @@ struct World: Mesh {
             bar(p+a,A,.33f,0x664b38);bar(A,p+up*15,.12f,0x3c5453);
             bar(p+a*.98f,p+a*.98f+up*10,.62f,glass);
         }
-        p={74,-113,0};wall(p.x,p.y,5,5);
-        box(p+up*11,{5,5,22},0xeed4a7);
-        box(p+up*20,{5.25f,5.25f,3.55f},ink);
-        for(float i:{-2.4f,2.4f})for(float j:{-2.4f,2.4f})
-            box(p+V{i,j,20},{.52f,.52f,4},white);
-        tube(p+up*22,p+up*26,4.2f,0,0x637b72,4);
-        bar(p+up*25,p+up*29,.1f,ink);bar(p+V{0,-1,28},p+V{0,1,28},.1f,ink);
-        for(int i=0;i<4;i++){
-            V n=dir(i*pi/2),q=p+n*2.55f+up*15;
-            bar(q,q+n*.1f,1.58f,ink,20);bar(q+n*.11f,q+n*.18f,1.4f,white,20);
-            q=q+n*.2f;bar(q,q+up*1.1f,.075f,ink);bar(q,q+up.cross(n)*.85f,.075f,ink);
-        }
+        bellTower();
     }
+    #include "SeeLookout.inl"
     void pitch(){
         for(int i=0;i<5;i++){
             float r=16-i*.9f,z=.055f+i*.001f;
@@ -255,6 +245,7 @@ struct World: Mesh {
     }
     #include "SeeCampus.inl"
     #include "SeeRooms.inl"
+    #include "SeeDecor.inl"
     void build(){
         v.reserve(3560000);bed(0,200,4400,4400,-.52f,sea);
         bed(0,-503,1150,1104,0,0x71ac42);
@@ -366,7 +357,7 @@ struct World: Mesh {
                 face({x,y,0},{x+.12f,y,0},{x+.21f,y,h},i%7?0x6a9d48:0xffcf53);
             }
         }
-        interiors();
+        courtyard();interiors();roomDetail();
     }
 };
 }

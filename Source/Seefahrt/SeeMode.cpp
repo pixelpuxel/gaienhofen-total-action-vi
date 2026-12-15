@@ -126,13 +126,16 @@ void ASeePlayer::TestTick(){
             if(Game.stage==4)Shot=TEXT("Turnhalle");
             if(Game.stage==12)Shot=TEXT("Atelier");
             if(Game.stage==20)Shot=TEXT("Schloss");
-            if(Game.stage==27)Shot=TEXT("Saal");
+            if(Game.stage==29)Shot=TEXT("Pausenhof");
+            if(Game.stage==38){Game.flash=0;Shot=TEXT("Turm");}
+            if(Game.stage==54)Shot=TEXT("Jolle");
+            if(Game.stage==61)Shot=TEXT("Saal");
         }
         if(Game.stage==see::Scene::total){
             Game.showTime=6.17f;Game.camera();Shot=TEXT("Ziel");
             UE_LOG(LogTemp,Display,TEXT("Seefahrt: PASS %.2f"),Game.best);
             TestEnd=TestFrame+24;
-        }else if(RouteTest.steps>=15000){
+        }else if(RouteTest.steps>=29000){
             UE_LOG(LogTemp,Error,TEXT("Seefahrt: FAIL stage %d"),Game.stage);
             TestEnd=TestFrame+10;
         }

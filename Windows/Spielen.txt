@@ -3,11 +3,20 @@ GAIENHOFEN TOTAL ACTION VI   |   LICHT AN!
 Windows 10 oder 11 (x64) mit DirectX 11
 Entpacke das ZIP und starte Gaienhofen Total Action VI.exe.
 
-Der Projektor im AD-Saal ist leer. Dreh drei Szenen für die Schulpremiere!
+Der Projektor im AD-Saal ist leer. Dreh sieben Szenen für die Schulpremiere!
 Lauf mit W zum goldenen Kreis und drücke E, wenn er türkis wird.
-In der Turnhalle und im Schloss wartest du mit E auf das grüne Feld.
-Im Atelier findest du die drei Farben für das Seebild.
-Zurück im AD-Saal legst du den Film ein und startest die Premiere.
+Folge immer dem kleinen Pfeil unter deinem Auftrag.
+
+1. Turnhalle       Beim Korbwurf E drücken, wenn der Punkt grün ist.
+2. Kunstraum       Finde die drei Farben für das Seebild.
+3. Schloss         Stelle das alte Foto mit E im grünen Feld scharf.
+4. Schulhof        Springe mit der Leertaste in jedem Kreidefeld.
+5. Kirchturm       Halte W für den Aufstieg. A/D für das Panorama.
+                   Mit E fotografieren und nochmals E für den Rückweg.
+6. Sportplatz      Mit Umschalt durch die Staffeltore sprinten.
+7. Segel-AG        Schwimmweste holen, per E in die Jolle. W zieht das
+                   Segel an. Mit A/D um die Bojen, am Steg mit E anlegen.
+Finale             Film einlegen und die Premiere im AD-Saal starten.
 
 WASD    Laufen und fahren        Leertaste    Springen oder bremsen
 Maus    Ziehen zum Umschauen     Pfeiltasten  Umschauen
@@ -19,4 +28,5 @@ R       Zurücksetzen             N            Neue Runde
 I       Intro nochmal            Esc          Beenden
 
 Nach der Premiere kannst du den Campus und das Ufer frei erkunden.
+Der Aussichtsturm und die Räume sind frei für das Spiel gestaltet.
 https://github.com/pixelpuxel/gaienhofen-total-action-vi

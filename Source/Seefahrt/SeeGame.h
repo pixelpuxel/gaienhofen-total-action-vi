@@ -18,7 +18,7 @@ struct Scene : LichtAn {
     bool briefing=false;
     void startIntro(){introTime=0;briefing=false;aerial=false;camera();}
     bool opening()const{return introTime<5.8f;}
-    static constexpr V coins[]={{61,13,5.4f},{-75,27,0},{61,-72,0},{0,-46,0},{-83,72,0},{-104,-37,0},{22,-6,5.4f},{-9,-120,0}};
+    static constexpr V coins[]={{61,13,5.4f},{-75,27,0},{61,-72,0},{7,-59,0},{-83,72,0},{-104,-37,0},{22,-6,5.4f},{-9,-120,0}};
     void init(){
         map.build();actors.v.reserve(180000);reset();
         for(int i=0;i<4;i++){
@@ -30,9 +30,9 @@ struct Scene : LichtAn {
     }
     void reset(){
         introTime=6;briefing=false;aerial=false;photo=0;stage=0;clock=0;notice=0;mode=0;gait=walk=steer=wheelSpin=0;braking=false;velocity=0;heading=cam=0.f;pitch=.009f;orbit=0;
-        shot=-1;showTime=0;arrive(Lunch,{-10,0},0);car={{47,30,.09f},.082f,0};boat={{77,66,-.42f},pi*.58f,0};camera();
+        tower=false;ascent=pan=flash=lap=0;dinghy={{-78.4f,66,-.42f},1.11f,0};shot=-1;showTime=0;arrive(Lunch,{-10,0},0);car={{47,30,.09f},.082f,0};boat={{77,66,-.42f},pi*.58f,0};camera();
     }
-    V pos()const{return mode==1?car.p:(mode==2?boat.p:hero);}
+    V pos()const{return mode==1?car.p:mode==2?boat.p:mode==3?dinghy.p:hero;}
     bool onPier(V p,float r=0)const{
         for(float x:{81.f,104.f,-83.f})if(fabsf(p.x-x)<1.9f+r&&p.y<75.3f+r&&p.y>48-r)return true;
         return false;
@@ -64,6 +64,7 @@ struct Scene : LichtAn {
     }
     void use(){
         if(interact())return;
+        if(!mode&&stage<total)return;
         int k=near();
         if(!mode&&k){mode=k;cam=heading=k==1?car.yaw:boat.yaw;pitch=.28f;orbit=0;chime++;}
         else if(mode){
@@ -96,6 +97,13 @@ struct Scene : LichtAn {
             return;
         }
         if(room){indoorView();return;}
+        if(tower){towerView();return;}
+        if(sailing()){
+            aim=dinghy.p+up*2.347f;
+            V from=dir(cam-.419f);
+            eye=aim-from*(10.3f*zoom*cosf(pitch))+up*(10.3f*zoom*sinf(pitch));
+            eye.z=std::max(eye.z,1.66f);return;
+        }
         V p=pos();aim=p+up*(mode==0?1.43f:1.31f);
         float dist=(mode==0?6.7f:mode==1?7.1f:8.6f)*zoom;
         V back=dir(cam)*(-cosf(pitch))+up*sinf(pitch);
@@ -129,10 +137,14 @@ struct Scene : LichtAn {
         if(aerial){airScale=clamp(airScale+(float(k.s)-float(k.w))*dt*.5f+k.tilt,.42f,1.52f);airYaw+=k.look+(float(k.d)-float(k.a))*dt*.62f;camera();return;}
         if(k.view)zoom=zoom<1.1f?1.55f:1;
         if(k.use){use();camera();return;}
-        if(room&&stage==total&&showTime<10){
-            showTime=k.space?10.f:showTime+dt;camera();return;
+        if(room&&stage==total&&showTime<16){
+            showTime=k.space?16.f:showTime+dt;camera();return;
         }
+        if(tower){stairStep(dt,k);plot(dt);outdoorProgress(dt,k);camera();return;}
         if(k.reset){
+            if(sailing()){
+                dinghy={{-78.4f,66,-.42f},1.11f,0};cam=heading=dinghy.yaw;camera();return;
+            }
             if(mode==1){car={{47,30,.09f},.082f,0};cam=car.yaw;}
             else if(mode==2){boat={{77,66,-.42f},pi*.58f,0};cam=boat.yaw;}
             else if(room)arrive(room,{-halfLength(room)+3.36f,0},0);
@@ -143,7 +155,8 @@ struct Scene : LichtAn {
         if(k.look!=0||k.tilt!=0)orbit=1.6f;
         cam+=k.look;pitch=clamp(pitch+k.tilt,-.08f,1.18f);
         float forward=float(k.w)-float(k.s),side=float(k.d)-float(k.a);
-        if(!mode){
+        if(sailing()){sail(dt,k);}
+        else if(!mode){
             V move=dir(cam)*forward+up.cross(dir(cam))*side;
             float speed=k.shift?8.8f:4.65f;
             gait+=((move.len()>.01f?1.f:0.f)-gait)*(1-expf(-dt*13));
@@ -177,7 +190,7 @@ struct Scene : LichtAn {
                 else {v.speed*=-.17f;break;}
             }
         }
-        plot(dt);
+        plot(dt);outdoorProgress(dt,k);
         for(int i=0;i<8;i++)if(!(stamps&(1<<i))&&fabsf(pos().z-World::levelAt(coins[i],6))<2.5f&&flat(pos(),coins[i])<2.1f){stamps|=1<<i;chime++;notice=1.4f;}
         camera();
     }
@@ -204,13 +217,15 @@ struct Scene : LichtAn {
     #include "SeeModels.inl"
     #include "SeeMarina.inl"
     #include "SeeRunner.inl"
+    #include "SeeOutdoors.inl"
     #include "SeeStory.inl"
     void draw(){
         Mesh& m=actors;m.v.clear();
         storyArt();if(room&&!aerial&&!opening())return;
+        outdoorArt();
         motor(car.p,car.yaw,0xf54222,mode==1);
         vessel(boat.p+up*(.036f*sinf(time*3)),boat.yaw,false,gold);
-        if(!mode&&!room)runner(hero,heading,walk,0xffa720);
+        if(!mode&&!room&&(!tower||ascent<.999f))runner(hero,heading,walk,0xffa720);
         for(int i=0;i<9;i++){
             float a=i*5+time*.033f;
             vessel({-152+36.f*i,153+32*sinf(a),-.4f+cosf(a*62)*.07f},a,true,i%2?0xf9bc50:0x42c8bb);

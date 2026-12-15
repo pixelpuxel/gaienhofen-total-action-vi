@@ -105,7 +105,7 @@ struct MacHud final:Overlay{
 #ifndef SEE_CAPTURE
     scene.startIntro();
 #endif
-    scene.best=[NSUserDefaults.standardUserDefaults floatForKey:@"PremiereBest"];
+    scene.best=[NSUserDefaults.standardUserDefaults floatForKey:@"Premiere7Best"];
     scene.stamps=(int)[NSUserDefaults.standardUserDefaults integerForKey:@"Stamps"];
     tone=[NSSound soundNamed:@"Pop"];tone.volume=.35;
     NSError* error=nil;
@@ -142,7 +142,7 @@ struct MacHud final:Overlay{
             scene.tick(dt,keys);scene.draw();
             if(lastTone!=scene.chime){
                 lastTone=scene.chime;[tone stop];[tone play];
-                [NSUserDefaults.standardUserDefaults setFloat:scene.best forKey:@"PremiereBest"];
+                [NSUserDefaults.standardUserDefaults setFloat:scene.best forKey:@"Premiere7Best"];
                 [NSUserDefaults.standardUserDefaults setInteger:scene.stamps forKey:@"Stamps"];
             }
         }

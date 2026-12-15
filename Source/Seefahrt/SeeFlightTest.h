@@ -8,7 +8,19 @@ struct TestRoute {
         if(g.opening()){k.space=true;return k;}
         if(g.stage>=Scene::total)return k;
         const auto& cue=g.cue();
-        if(g.reach()&&cue.action!=Walk){
+        if(g.tower){k.w=g.ascent<.999f;k.use=!k.w;return k;}
+        if(g.sailing()){
+            auto delta=g.goal()-g.dinghy.p;
+            float a=atan2f(delta.y,delta.x)-g.dinghy.yaw;
+            a=atan2f(sinf(a),cosf(a));
+            k.a=a<-.038f;k.d=a>.038f;
+            k.w=fabsf(a)<.46f;
+            k.space=fabsf(a)>.61f&&fabsf(g.dinghy.speed)>2.f;
+            if(cue.action==Moor&&g.atSlip())k.use=true;
+            return k;
+        }
+        if(g.reach()&&cue.action==Hop){k.space=true;return k;}
+        if(g.reach()&&cue.action!=Walk&&cue.action!=Sprint){
             k.use=cue.action==Shoot?g.shot<0&&g.greenZone():cue.action!=Develop||g.greenZone();
             return k;
         }
@@ -20,7 +32,7 @@ struct TestRoute {
         angle=atan2f(sinf(angle),cosf(angle));
         k.look=clamp(angle,-.071f,.071f);
         k.w=fabsf(angle)<.155f;
-        k.shift=!g.room&&flat(target,g.pos())>5;
+        k.shift=!g.room&&(cue.action==Sprint||flat(target,g.pos())>5);
         return k;
     }
 };

@@ -25,14 +25,16 @@ struct Overlay {
         int n=0;for(int i=0;i<8;i++)if(g.stamps&(1<<i))n++;
         const Color paper=0xfff9e9,blue=0x9ac4d2;
         bool finished=s==Scene::total;
-        bool cinema=finished&&g.room==Premiere&&g.showTime<10&&!g.aerial&&!paused;
-        int reels=(s>=6)+(s>=15)+(s>=22);
+        bool cinema=finished&&g.room==Premiere&&g.showTime<16&&!g.aerial&&!paused;
+        int reels=(s>=6)+(s>=15)+(s>=22)+(s>=33)+(s>=38)+(s>=49)+(s>=57);
         if(cinema){
             rect(0,0,W,48,ink);rect(0,H-80,W,80,ink);
             label(41,15,15,teal,"SCHLOSS GAIENHOFEN    /    PREMIERE IM ALBRECHT-DÜRER-SAAL");
             label(W-225,15,15,paper,"LEERTASTE    Weiter");
-            label(42,H-60,26,paper,"Licht an!   Die Premiere läuft.");
-            label(W-337,H-52,16,gold,"3 / 3 Szenen      "+timer(g.clock));
+            const char* sceneNames[]={"01    Der Korbwurf","02    Die Farben des Sees","03    Das Schloss","04    Kreidesprünge","05    Über den Dächern","06    Die Staffel","07    Segeln am See"};
+            int clip=g.showTime<2.57f?0:g.showTime<4.5f?1:g.showTime<7?2:g.showTime<9?3:g.showTime<11?4:g.showTime<13?5:6;
+            label(42,H-60,26,paper,sceneNames[clip]);
+            label(W-337,H-52,16,gold,"7 / 7 Szenen      "+timer(g.clock));
             return;
         }
         std::string title=finished?"Premiere geschafft!":g.cue().title;
@@ -41,7 +43,11 @@ struct Overlay {
         panel(28,26,447,111);rect(28,26,5,111,gold);
         label(49,39,13,teal,"LICHT AN!     /     SCHULFILM     ·     H   HILFE");
         label(48,61,25,paper,title);label(49,100,16,paper,tip);
-        if(s<Scene::total){
+        if(g.tower){
+            panel(28,144,297,41);
+            label(43,155,15,gold,"TURM     "+number(int(g.ascent*150))+" / 150     ·     "+number(int(g.ascent*22))+" m");
+            rect(29,183,295*g.ascent,3,teal);
+        }else if(s<Scene::total){
             panel(28,144,127,33);label(48,151,16,gold,number(int(flat(p,q)))+" m");
             float a=atan2f(q.y-p.y,q.x-p.x)-g.cam;
             V d{ sinf(a),-cosf(a),0},right=up.cross(d),o{129,160,0},b=o+d*9;
@@ -52,7 +58,7 @@ struct Overlay {
         }
         panel(W-204,26,176,83);
         label(W-183,38,25,paper,timer(g.clock));
-        label(W-183,76,15,gold,"SZENEN    "+number(reels)+" / 3");
+        label(W-183,76,15,gold,"SZENEN    "+number(reels)+" / 7");
         if(!g.room){panel(W-204,115,176,32);label(W-183,122,14,teal,"TALER     "+number(n)+" / 8");}
         float x=28,y=H-220;
         panel(x,y,192,192);
@@ -90,19 +96,36 @@ struct Overlay {
         for(int i=0;i<8;i++)if(!(g.stamps&(1<<i))){
             V t=map(g.coins[i]);dot(t.x,t.y,2,gold);
         }
-        for(V v:{g.car.p,g.boat.p}){V t=map(v);rect(t.x-3,t.y-3,6,6,0xff653b);}
+        for(V v:{g.car.p,g.boat.p,g.dinghy.p}){V t=map(v);rect(t.x-3,t.y-3,6,6,0xff653b);}
         if(s<Scene::total){V t=map(q);dot(t.x,t.y,7,ink);dot(t.x,t.y,5,gold);}
         V a=map(p);a.y=std::min(a.y,y+181);
         V h=a+dir(g.cam)*12;line(a.x,a.y,h.x,h.y,3,paper);dot(a.x,a.y,5,ink);dot(a.x,a.y,3,teal);
         }
         if(mode){
             panel(W-193,H-111,165,83);
-            label(W-174,H-100,13,teal,mode==1?"SPORTWAGEN":"MOTORBOOT");
-            label(W-174,H-77,29,paper,number(int(fabsf(mode==1?g.car.speed:g.boat.speed)*3.6f))+" km/h");
+            label(W-174,H-100,13,teal,mode==1?"SPORTWAGEN":g.sailing()?"SEGEL-AG":"MOTORBOOT");
+            label(W-174,H-77,29,paper,number(int(fabsf(mode==1?g.car.speed:g.sailing()?g.dinghy.speed:g.boat.speed)*3.6f))+" km/h");
         }
         std::string hint;
-        if(g.near()==1)hint=mode?"E   Aussteigen":"E   Einsteigen";
-        if(g.near()==2){
+        if(!finished&&g.cue().action==Sprint){
+            panel(W-204,155,176,39);label(W-183,164,16,gold,"STAFFEL   "+timer(g.lap));
+        }else if(!finished&&g.lap>0&&s<52){
+            panel(W-204,155,176,39);label(W-183,164,15,teal,"ZIEL     "+timer(g.lap));
+        }
+        if(g.sailing()){
+            panel(W-204,155,176,58);
+            label(W-183,173,16,teal,"WIND");
+            V windDir=dir(g.wind()-g.cam-pi*.5f);
+            V o{W-86,184},h=o+windDir*20;
+            line(o.x,o.y,h.x,h.y,3,white);
+            for(float sign:{-1.f,1.f}){
+                V head=h-windDir*8+up.cross(windDir)*sign*6;
+                line(h.x,h.y,head.x,head.y,3,white);
+            }
+            if(g.atSlip()&&(finished||g.cue().action==Moor))hint="E   Jolle am Steg festmachen";
+        }
+        if(finished&&g.near()==1)hint=mode?"E   Aussteigen":"E   Einsteigen";
+        if(finished&&g.near()==2){
             hint="E   Boot fahren";
             if(mode)hint=g.onPier(p,4.1f)?"E   Anlegen":"Zum Aussteigen an den Steg";
         }
@@ -116,13 +139,22 @@ struct Overlay {
                 dot(l+348*g.meter(),bottom+7,10,g.greenZone()?teal:white);
             }else hint=g.cue().action==Door?"E   Tür öffnen":g.cue().action==Show?"E   Licht an!":g.cue().action==Filter?"E   Folie wählen":"E   Untersuchen";
         }
+        if(g.reach()&&g.cue().action==Hop)hint="LEER   Spring ins Kreidefeld";
+        if(g.reach()&&g.cue().action==Sprint)hint="UMSCHALT   Sprinten";
+        if(g.reach()&&g.cue().action==SailStart)hint="E   In die Jolle steigen";
+        if(g.reach()&&g.cue().action==Climb)hint="E   Zur Wendeltreppe";
+        if(g.tower)hint=g.ascent<.999f?"W   Hinauf     S   Hinunter":s==37?"E   Panorama aufnehmen":"A / D   Rundblick     E   Zurück";
+        if(finished&&!g.room&&!mode&&!g.tower){
+            if(flat(p,{74,-107})<1.78f)hint="E   Zum Turm";
+            if(flat(p,{-83,66})<2.32f)hint="E   Segeln";
+        }
         if(finished&&g.room==Premiere)hint=flat(g.local(),{8,0})<1.8f?"E   Film wiederholen":"Zum Saalausgang oder N für Neustart";
         if(finished&&!g.room&&flat(p,Scene::doors[Premiere])<1.84f)hint="E   Zur Premiere";
         if(!hint.empty()){
             panel(W/2-169,H-130,338,42);label(W/2-152,H-120,16,gold,hint);
         }
         panel(W/2-286,H-66,572,38);
-        label(W/2-271,H-56,14,paper,mode?"WASD   Fahren     LEER   Bremsen     C   Kamera     R   Zurück     P   Pause":"WASD   Laufen     SHIFT   Sprint     LEER   Springen     E   Aktion     P   Pause");
+        label(W/2-271,H-56,14,paper,g.tower?"W   Hoch     S   Runter     A / D   Umschauen     E   Aktion":g.sailing()?"W   Segel anziehen     A / D   Steuern     LEER   Bremsen     R   Steg":mode?"WASD   Fahren     LEER   Bremsen     C   Kamera     R   Zurück     P   Pause":"WASD   Laufen     SHIFT   Sprint     LEER   Springen     E   Aktion     P   Pause");
         }
         if(g.aerial){
             static const char* names[]={"Campus am See","Schlossbrücke","Boulderwand","Sportplatz","Schlossportal","Lageplan","Melanchthonkirche","Albrecht-Dürer-Saal"};
@@ -153,20 +185,28 @@ struct Overlay {
             float x=28,y=H-220;
             panel(x,y-38,192,33);
             std::string district=(World::span(p)&&p.z>4)?"Schlossbrücke":(World::span(p)?"Boulderwand":(p.x<11&&p.x>-11&&p.y< -3&&p.y> -38)?"Campusgebäude":p.x>13&&p.x<34&&fabsf(p.y-6)<6?"Beachvolleyball":p.y>49?"Untersee":p.y< -146?"Hauptstraße":p.y< -47?(p.x>40?"Melanchthonkirche":"Schulhof"):p.x< -6?(p.y>9?"Sportplatz":"Campus"):p.y>29?"Hafen":"Schloss");
+            if(!g.room&&p.y< -39&&p.y> -81&&p.x<40)district="Pausenhof";
+            if(!g.room&&p.y< -80&&p.x>31)district="Kirchplatz";
+            if(!g.room&&p.y>1&&p.y<10&&p.x< -24)district="Schulhof";
+            if(!g.room&&p.x< -18&&p.y>=10&&p.y<43)district="Sportplatz";
+            if(g.tower)district="Kirchturm";
+            if(g.sailing())district="Segel-AG";
+            if(p.x< -75&&p.y>42&&!g.sailing())district="Wassersport";
             label(x+11,y-31,14,paper,g.room?Scene::rooms[g.room]:district);
             if(!g.room)label(x+142,y-31,14,teal,"L / M");
         }
+        if(g.flash>0&&g.tower)rect(0,0,W,H,0xfffcf4,g.flash*1.6f);
         if(g.briefing&&!paused){
             rect(0,0,W,H,0x05162a,.6f);
             float l=W/2-320,t=H/2-207;
             panel(l,t,640,414);rect(l,t,640,6,teal);
             label(l+30,t+28,16,teal,"SCHLOSS GAIENHOFEN    /    AUFTRAG 01");
             label(l+30,t+59,34,gold,"Licht an! Premiere im AD-Saal");
-            const char* rows[]={"Heute zeigt ihr euren Schulfilm. Doch im Projektor fehlt", "die Rolle! Dreht mit eurer Crew drei neue Szenen.",
-                "1   Turnhalle · Versenke den Basketball mit E.",
-                "2   Schulhaus · Finde die drei Farben für das Seebild.",
-                "3   Schloss · Stelle das historische Foto scharf.",
-                "4   AD-Saal · Lege den Film ein und starte die Show."};
+            const char* rows[]={"Der Projektor ist leer. Dreht sieben neue Filmszenen!", "Folge dem Pfeil. Im türkisen Kreis geht es mit E weiter.",
+                "1–3   Korbwurf, Kunstatelier und die Aufnahme im Schloss.",
+                "4–5   Hüpfe im Schulhof. Fotografiere den See vom Turm.",
+                "6–7   Sprinte durch die Tore. Segle zur letzten Boje.",
+                "Finale   Im AD-Saal läuft euer Film auf der Leinwand."};
             for(int j=0;j<6;j++)label(l+31,t+122+32*j+(j>=2?17:0),18,paper,rows[j]);
             label(l+31,t+358,17,teal,"H   Weiter     ·     L   Lageplan     ·     I   Intro wiederholen");
         }
