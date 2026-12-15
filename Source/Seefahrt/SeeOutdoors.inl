@@ -47,6 +47,7 @@ void stairStep(float dt,const Keys& k){
     float input=float(k.w)-float(k.s);
     if(k.reset)input=0;
     ascent=clamp(ascent+input*dt*(k.shift?.152f:.095f),0,1);
+    if(ascent>=.999f&&input>=0)ascent=1;
     hero=World::spiral(ascent)+up*.09f;
     heading=pi+tau*2.99f*ascent;
     if(input<0)heading+=pi;

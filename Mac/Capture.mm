@@ -68,7 +68,7 @@
     for(int i=0;i<29000&&scene.stage<Scene::total;i++){
         scene.tick(1.f/60,route.next(scene));
         if(scene.stage==38&&previous==37){
-            for(int j=0;j<90;j++){scene.pan=sinf(j*.046f)*.456f;[self saveShot:nil];}
+            for(int j=0;j<90;j++){scene.flash=std::max(0.f,scene.flash-1.f/30.f);scene.time+=1.f/30;scene.pan=sinf(j*.046f)*.456f;[self saveShot:nil];}
             scene.pan=0;
         }
         int s=scene.stage;
