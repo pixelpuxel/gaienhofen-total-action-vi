@@ -282,7 +282,7 @@ static void testRun(Scene& game,Display& view){
     for(int i=0;i<15000&&game.stage<Scene::total;i++){
         int stage=game.stage;game.tick(1.f/60,route.next(game));
         if(stage!=game.stage){
-            if(game.stage==2){float a=game.cam;game.cam-=.78f;shot("Wagen.bmp");game.cam=a;}
+            if(game.stage==2){float a=game.cam;game.cam-=.78f;game.zoom=.89f;shot("Wagen.bmp");game.cam=a;game.zoom=1;}
             if(game.stage==12)shot("Boot.bmp");
         }
     }

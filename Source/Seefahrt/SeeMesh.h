@@ -282,10 +282,8 @@ struct World: Mesh {
             for(float k:{-1.f,1.f})box({x<0?-139.f:122.f,y+k*6,.62f},{1,8.5f,1.22f},0x41733b);
             tree(x-11,y,10,false);
         }
-        for(int i=0;i<120;i++){
-            V p=dir(i*2.4f)*(460+350*rnd());
-            p.z=-25; crown(p,{100+90*rnd(),90+85*rnd(),38+53*rnd()},i%3?0x719392:0x699287,8);
-        }
+        uint32_t previous=seed;shore();seed=previous;
+        for(int i=0;i<480;i++)rnd();
         for(int i=0;i<170;i++){
             float x=-340+rnd()*680,y=-219-rnd()*120;
             crown({x,y,4.2f},{9+12*rnd(),12+10*rnd(),6+13*rnd()},i%2?0x427b3b:0x5d9632,7);
@@ -326,8 +324,15 @@ struct World: Mesh {
             }
         }
         for(float x:{8.f,23.f,42.f,57.f,70.f,96.f}){
-            for(float i:{-1.f,1.f})box({x+i,44,.32f},{.16f,.61f,.65f},ink);
-            box({x,44,.67f},{2.85f,.74f,.14f},wood);box({x,43.68f,1},{2.85f,.11f,.74f},wood);
+            for(float i:{-1.f,1.f}){
+                bar({x+i,44.22f,0},{x+i,44.13f,.54f},.049f,ink);
+                bar({x+i,43.76f,0},{x+i,43.54f,1.14f},.047f,ink);
+                bar({x+i,43.68f,.485f},{x+i,44.3f,.485f},.046f,ink);
+            }
+            for(int j=0;j<6;j++){
+                box({x,43.74f+j*.106f,.547f},{2.73f,.091f,.059f},tint(wood,1-.054f*(j%3)));
+                if(j<4)box({x,43.68f-.023f*j,.724f+j*.113f},{2.73f,.052f,.094f},tint(wood,1-.054f*(j%3)));
+            }
         }
         for(float x:{-83.f,81.f,104.f})pier(x,48.5f,27,3.8f);
         for(float x:{81.f,104.f})for(float y=56;y<75;y+=6){
@@ -335,9 +340,17 @@ struct World: Mesh {
         }
         for(int i=0;i<6;i++){
             float y=58.6f+(i%3)*6,x=i<3?86.f:109.f;
-            box({x,y,.04f},{4.25f,1.82f,.78f},white);
-            box({x,y,.44f},{4.29f,1.85f,.15f},i%2?ink:0x488ba9);
-            box({x,y,.72f},{1.87f,1.58f,.52f},white);
+            for(float side:{-1.f,1.f})for(int j=0;j<18;j++){
+                auto point=[&](int k,float z){
+                    float t=k/18.f;
+                    return V{x-2.39f+t*4.86f,y+side*(1.f-t*t*t)*(.86f+.29f*z),z+t*t*t*.139f};
+                };
+                quad(point(j,-.57f),point(j+1,-.57f),point(j+1,.32f),point(j,.32f),white);
+                quad(point(j,.32f),point(j+1,.32f),point(j+1,.459f),point(j,.459f),i%2?ink:0x488ba9);
+                quad(point(j,.459f),point(j+1,.459f),{x-2.39f+(j+1)*.27f,y,.5f},{x-2.39f+j*.27f,y,.5f},white);
+            }
+            crown({x,y,.47f},{1.33f,.71f,.49f},white,16);
+            for(float side:{-1.f,1.f})for(int k=-1;k<=1;k++)box({x+.47f*k,y+.59f*side,.69f},{.36f,.023f,.136f},glass);
             bar({x,y,.8f},{x,y,7.8f},.046f,white);
             bar({x,y,7.63f},{x+1.9f,y,.63f},.021f,ink);
         }

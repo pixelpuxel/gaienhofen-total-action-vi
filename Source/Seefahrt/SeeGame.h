@@ -19,9 +19,17 @@ struct Scene : Seepost {
     void startIntro(){introTime=0;briefing=false;aerial=false;camera();}
     bool opening()const{return introTime<5.8f;}
     static constexpr V coins[]={{61,13,5.4f},{-75,27,0},{61,-72,0},{0,-46,0},{-83,72,0},{-104,-37,0},{22,-6,5.4f},{-9,-120,0}};
-    void init(){map.build();actors.v.reserve(65000);reset();}
+    void init(){
+        map.build();actors.v.reserve(180000);reset();
+        for(int i=0;i<4;i++){
+            map.at({-93.f+13*i,-29,.08f},pi*.5f);
+            Bodywork parked{map,eye};
+            parked.coupe(i%2?0x4f8286:0xf6ce64,0,0,false,false);
+        }
+        map.at();
+    }
     void reset(){
-        introTime=6;briefing=false;aerial=false;photo=0;stage=0;clock=0;notice=0;mode=0;velocity=0;heading=cam=0.f;pitch=.009f;orbit=0;
+        introTime=6;briefing=false;aerial=false;photo=0;stage=0;clock=0;notice=0;mode=0;gait=walk=steer=wheelSpin=0;braking=false;velocity=0;heading=cam=0.f;pitch=.009f;orbit=0;
         hero={9,-6,5.49f};car={{47,30,.09f},.082f,0};boat={{77,66,-.42f},pi*.58f,0};camera();
     }
     V pos()const{return mode==1?car.p:(mode==2?boat.p:hero);}
@@ -91,8 +99,8 @@ struct Scene : Seepost {
             eye=aim+(dir(airYaw)*offset.x+up.cross(dir(airYaw))*offset.y+up*offset.z)*airScale;
             return;
         }
-        V p=pos();aim=p+up*(mode==0?1.43f:1.55f);
-        float dist=(mode==0?6.7f:mode==1?8.7f:10.4f)*zoom;
+        V p=pos();aim=p+up*(mode==0?1.43f:1.31f);
+        float dist=(mode==0?6.7f:mode==1?7.1f:8.6f)*zoom;
         V back=dir(cam)*(-cosf(pitch))+up*sinf(pitch);
         for(float d=.6f;d<dist;d+=.22f){
             V t=aim+back*d;
@@ -135,12 +143,15 @@ struct Scene : Seepost {
         if(!mode){
             V move=dir(cam)*forward+up.cross(dir(cam))*side;
             float speed=k.shift?8.8f:4.65f;
+            gait+=((move.len()>.01f?1.f:0.f)-gait)*(1-expf(-dt*13));
             if(move.len()>.01f){
-                heading=atan2f(move.y,move.x);walk+=dt*speed*2.35f;
+                float turn=atan2f(move.y,move.x)-heading;
+                heading+=atan2f(sinf(turn),cosf(turn))*(1-expf(-dt*19));
+                walk+=dt*(k.shift?12.4f:8.42f);
                 V q=move.unit()*(speed*dt);
                 if(clear(hero+V{q.x,0,0},0))hero.x+=q.x;
                 if(clear(hero+V{0,q.y,0},0))hero.y+=q.y;
-            }else walk=0;
+            }else if(gait<.01f)walk=0;
             float ground=World::levelAt(hero,hero.z)+.09f;
             if(k.space&&hero.z<=ground+.005f)velocity=5.1f;
             velocity-=dt*12.7f;hero.z=std::max(ground,hero.z+velocity*dt);
@@ -155,6 +166,7 @@ struct Scene : Seepost {
             steer+=(side-steer)*(1-expf(-dt*11));
             v.yaw+=steer*dt*(land?2.12f:1.8f)*clamp(v.speed/4,-1,1)*(1-.012f*fabsf(v.speed));
             heading=v.yaw;
+            if(land){wheelSpin=fmodf(wheelSpin-v.speed*dt/.365f,tau);braking=k.space||forward*v.speed<0;}
             if(orbit<=0)cam+=atan2f(sinf(heading-cam),cosf(heading-cam))*(1-expf(-dt*5.2f));
             V step=dir(v.yaw)*(dt*v.speed/4);
             for(int j=0;j<4;j++){
@@ -193,60 +205,14 @@ struct Scene : Seepost {
             m.bar(a,b,.096f,shirt);m.bar(b,c,.078f,shirt);m.crown(c,{.074f,.07f,.09f},0xd8946e,5);
         }
     }
-    void motor(V p,float yaw,Color c,bool driver){
-        Mesh& m=actors;m.at(p,yaw);
-        m.oval({0,0,.011f},2.52f,1.19f,0x3c4041);
-        m.box({0,0,.54f},{4.24f,1.94f,.57f},c);
-        m.box({0,0,.32f},{4.36f,1.95f,.175f},ink);
-        m.box({-.22f,0,.84f},{3.59f,1.91f,.23f},c);
-        m.box({-.42f,0,1.15f},{1.78f,1.68f,.5f},glass);
-        m.box({-.42f,0,1.455f},{1.95f,1.78f,.15f},0xffebce);
-        for(float s:{-1.f,1.f}){
-            m.quad({.46f,-.84f*s,1.4f},{1.15f,-.84f*s,.93f},{.46f,-.84f*s,.93f},{.46f,-.84f*s,1.4f},glass);
-            m.bar({.49f,s*.85f,1.4f},{1.19f,s*.86f,.91f},.046f,c);
-            for(float x:{-1.28f,-.56f,.48f})m.box({x,s*.851f,1.18f},{.078f,.043f,.5f},ink);
-            m.box({.6f,s*1.04f,1.08f},{.26f,.23f,.16f},ink);
-            m.box({-2.147f,s*.643f,.69f},{.092f,.55f,.207f},0xff3020);
-            m.box({2.137f,s*.645f,.7f},{.084f,.55f,.18f},0xffedb5);
-            m.box({.045f,s*.979f,.488f},{2.36f,.044f,.09f},white);
-            for(float x:{-1.39f,1.39f}){
-                V a{x,s*.84f,.392f},b=a+V{0,s*.23f,0};
-                m.bar(a,b,.396f,0x171b26,16);
-                m.bar(b,b+V{0,.02f*s,0},.236f,0x96a6a8,12);
-                m.bar(b+V{0,.021f*s,0},b+V{0,.052f*s,0},.147f,ink,8);
-            }
-        }
-        m.quad({.47f,-.84f,1.4f},{1.18f,-.84f,.93f},{1.18f,.84f,.93f},{.47f,.84f,1.4f},0x62899a);
-        m.box({-2.155f,0,.557f},{.08f,.52f,.154f},white);
-        m.box({-2.202f,0,.569f},{.02f,.359f,.078f},ink);
-        if(driver)m.box({-2.13f,0,.817f},{.12f,1.72f,.06f},gold);
-    }
-    void vessel(V p,float a,bool sail,Color c){
-        Mesh& m=actors;m.at(p,a);
-        for(float s:{-1.f,1.f}){
-            m.quad({-2,-s*.87f,0},{1.42f,-s*.87f,0},{1.5f,-s*1.06f,.69f},{-2,-s*1.06f,.69f},white);
-            m.quad({1.42f,-s*.87f,0},{2.72f,0,.27f},{2.92f,0,.82f},{1.5f,-s*1.06f,.69f},white);
-            m.face({1.5f,-s*1.06f,.69f},{2.92f,0,.82f},{1.5f,0,.69f},c);
-            m.bar({-2,s*1.04f,.64f},{1.5f,s*1.04f,.64f},.075f,c);
-        }
-        m.box({-.25f,0,.37f},{3.51f,1.94f,.64f},c);
-        if(sail){
-            m.bar({0,0,.69f},{0,0,7},.045f,white);
-            m.face({0,0,7},{0,0,1.4f},{-2.3f,0,1.4f},white,1);
-            m.face({.2f,0,6.3f},{2.46f,0,1.14f},{.2f,0,1.14f},c,1);
-        }else{
-            m.box({.58f,0,1.02f},{.45f,1.68f,.74f},glass);m.box({-.89f,0,.89f},{.62f,1.51f,.46f},white);
-            m.box({-2.14f,0,.56f},{.51f,.54f,.92f},ink);
-            if(mode==2){m.bar({-.48f,0,1},{-.45f,0,1.51f},.24f,gold);m.crown({-.46f,0,1.68f},{.165f,.16f,.19f},ink);}
-            if(mode==2&&fabsf(boat.speed)>2)for(float s:{-1.f,1.f})
-                m.face({-1,s*.84f,0},{-5,s*2,.01f},{-2-fabsf(boat.speed)*.5f,s*3.1f,.01f},0xd1ffff,1);
-        }
-    }
+    #include "SeeModels.inl"
+    #include "SeeMarina.inl"
+    #include "SeeRunner.inl"
     void draw(){
         Mesh& m=actors;m.v.clear();
         motor(car.p,car.yaw,0xf54222,mode==1);
         vessel(boat.p+up*(.036f*sinf(time*3)),boat.yaw,false,gold);
-        if(!mode)human(hero,heading,walk,0xffa720);
+        if(!mode)runner(hero,heading,walk,0xffa720);
         for(int i=0;i<9;i++){
             float a=i*5+time*.033f;
             vessel({-152+36.f*i,153+32*sinf(a),-.4f+cosf(a*62)*.07f},a,true,i%2?0xf9bc50:0x42c8bb);
@@ -259,7 +225,7 @@ struct Scene : Seepost {
             float a=time*.12f+i*1.63f;
             human({19+4*cosf(a),-25+5*sinf(a),.105f},a+pi*.5f,time*3+i,i%2?0xffbe24:0x097ab2);
         }
-        for(int i=0;i<4;i++)motor({-93.f+13*i,-29,.08f},pi*.5f,i%2?0x4f8286:0xf6ce64,false);
+
         for(int i=0;i<8;i++)if(!(stamps&(1<<i))){
             m.at(coins[i]+up*(1.38f+.19f*sinf(time*3+i)),time*1.8f+i);
             m.bar({-.062f,0,0},{.062f,0,0},.46f,gold,12);

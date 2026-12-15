@@ -419,6 +419,16 @@ void details(){
     for(int i=0;i<31;i++){
         V q=base+dir(i*2.31f)*(1.2f+rnd()*1.7f)+up*(3.74f+2.53f*rnd());
         if(i%4==0)bar(base+up*2,q,.076f,0x533527);
-        crown(q,{1.27f,1.38f,1.45f},i%3?0xaf3022:0xeb5620,6);
+        Color leaf=i%3?0x9d3723:0xca5b24;
+        crown(q,{1.05f,1.08f,1.18f},leaf,9);
+        for(int j=0;j<145;j++){
+            float z=1.94f*(j/145.f)-.94f;
+            V d=dir(j*2.39996f+i)*sqrtf(1-z*z)+up*z;
+            float size=.12f+.118f*sinf(i*27.f+j*21.f);
+            V start=q+d*(.86f+size),tip=start+d*(.19f+size)+up*.12f;
+            V width=up.cross(d)*(.068f+.45f*size);
+            face(start,(start+tip)*.5f+width,tip,leaf,.92f+.35f*z+size);
+            face(start,tip,(start+tip)*.5f-width,leaf,.84f+.29f*z+size);
+        }
     }
 }

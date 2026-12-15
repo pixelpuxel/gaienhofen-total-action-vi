@@ -8,6 +8,10 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Materials/MaterialInterface.h"
 #include "ProceduralMeshComponent.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "UnrealClient.h"
 
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Seefahrt, "Seefahrt");
 
@@ -79,7 +83,9 @@ ASeePlayer::ASeePlayer(){
 void ASeePlayer::BeginPlay(){
     Super::BeginPlay();
     SetActorLocationAndRotation(FVector::ZeroVector,FRotator::ZeroRotator);
+    Testing=FParse::Param(FCommandLine::Get(),TEXT("SeeTest"));
     Game.init();Game.startIntro();
+    UE_LOG(LogTemp,Display,TEXT("Seefahrt: Campus ready (%d triangles)"),int32(Game.map.v.size()/3));
     auto& M=Game.map;
     for(int J=0;J<48;J++){
         auto Low=see::dir(see::tau*J/48)*1400;
@@ -88,6 +94,7 @@ void ASeePlayer::BeginPlay(){
         M.face(Low+see::up*1300,High+see::up*1300,see::up*1400,0x368fe9,1);
     }
     UMaterialInterface* Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/See/M_See.M_See"));
+    if(!Mat) UE_LOG(LogTemp,Warning,TEXT("Seefahrt: missing material"));
     if(!Mat) Mat=LoadObject<UMaterialInterface>(nullptr,TEXT("/Engine/EngineDebugMaterials/VertexColorViewMode_ColorOnly.VertexColorViewMode_ColorOnly"));
     Campus->SetMaterial(0,Mat);Movers->SetMaterial(0,Mat);
     Upload(Campus,M); Refresh();
@@ -97,8 +104,46 @@ void ASeePlayer::Refresh(){
     Game.draw();Upload(Movers,Game.actors);
     Lens->SetWorldLocationAndRotation(ToUE(Game.eye),ToUE(Game.aim-Game.eye).Rotation());
 }
+void ASeePlayer::TestTick(){
+    // Advance the same simulation the keyboard drives. Capture the actual viewport.
+    ++TestFrame;
+    if(TestEnd){
+        if(TestFrame>=TestEnd) FPlatformMisc::RequestExit(false);
+        return;
+    }
+    const TCHAR* Shot=nullptr;
+    if(TestFrame<60){
+        Game.introTime=4.15f;Game.camera();
+        if(TestFrame==50) Shot=TEXT("Titel");
+    }else if(TestFrame<90){
+        Game.introTime=6;Game.camera();
+        if(TestFrame==80) Shot=TEXT("Start");
+    }else{
+        const int32 Previous=Game.stage;
+        for(int32 I=0;I<16&&Game.stage==Previous;I++) Game.tick(1.f/60,RouteTest.next(Game));
+        if(Previous!=Game.stage){
+            UE_LOG(LogTemp,Display,TEXT("Seefahrt: stage %d time %.2f"),Game.stage,Game.clock);
+            if(Game.stage==2){Game.cam-=.7f;Game.camera();Shot=TEXT("Wagen");}
+            if(Game.stage==12)Shot=TEXT("Boot");
+        }
+        if(Game.stage==see::Scene::total){
+            Shot=TEXT("Ziel");
+            UE_LOG(LogTemp,Display,TEXT("Seefahrt: PASS %.2f"),Game.best);
+            TestEnd=TestFrame+24;
+        }else if(RouteTest.steps>=15000){
+            UE_LOG(LogTemp,Error,TEXT("Seefahrt: FAIL stage %d"),Game.stage);
+            TestEnd=TestFrame+10;
+        }
+    }
+    Refresh();
+    if(Shot){
+        FString Name=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/FString::Printf(TEXT("UE-%s.png"),Shot));
+        FScreenshotRequest::RequestScreenshot(Name,true,false);
+    }
+}
 void ASeePlayer::Tick(float DeltaSeconds){
     Super::Tick(DeltaSeconds);
+    if(Testing){TestTick();return;}
     auto* P=Cast<APlayerController>(GetController()); if(!P)return;
     auto Down=[P](FKey Key){return P->IsInputKeyDown(Key);};
     auto Press=[P](FKey Key){return P->WasInputKeyJustPressed(Key);};

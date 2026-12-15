@@ -42,20 +42,25 @@ void tree(float x,float y,float height,bool solid=true){
             V q=tip+side*((j-1)*r*.83f)+up*((randomUnit()-.5f)*r)+along*(j==1?r*.39f:-r*.37f);
             if(close)tube(elbow+(tip-elbow)*.63f,q,.055f,.018f,bark,4);
             Color c=tint(foliage,.72f+.27f*f+.34f*randomUnit());
-            crown(q,{r,r*.94f,r*(tall?1.32f:.91f)},c,5);
+            crown(q,{r*.78f,r*.76f,r*(tall?1.17f:.75f)},c,6);
             if(!close)continue;
-            for(int i=0;i<20;i++){
+            for(int i=0;i<38;i++){
                 float a=i*2.39996f+angle;
                 float z=randomUnit()*1.8f-.8f;
                 V d=dir(a)*sqrtf(1-z*z)+up*z;
                 V u=up.cross(d).unit(),w=d.cross(u);
-                float size=r*(.16f+.22f*randomUnit());
-                V first=q+d*(r*.69f);
+                float size=r*(.18f+.241f*randomUnit());
+                V first=q+d*(r*.57f);
                 V last=first+d*size*(1.12f+.64f*randomUnit())+w*(size*.52f);
                 V mid=(first+last)*.5f;
                 float brightness=.86f+.28f*z+.36f*randomUnit();
                 face(first,mid+u*size*.43f,last,c,brightness);
                 face(first,last,mid-u*size*.44f,c,brightness*.91f);
+                if(i%2==0){
+                    V blade=last+w*(size*.17f);
+                    face(mid,blade,last+u*size*.48f,c,brightness*1.12f);
+                    face(mid,last-u*size*.42f,blade,c,brightness*.84f);
+                }
             }
             if(willow&&j!=1&&k<count-3)for(int i=0;i<7;i++){
                 V a=q+along*(r*(.46f+.32f*randomUnit()))+side*((randomUnit()-.5f)*1.76f*r);
@@ -67,6 +72,43 @@ void tree(float x,float y,float height,bool solid=true){
                     quad(a+side*v,a-side*v,b-side*v*.77f,b+side*v*.77f,c,.85f+randomUnit()*.45f);
                     face(a,b,b+along*v*1.65f,c,1.19f);
                     a=b;
+                }
+            }
+        }
+    }
+}
+
+// Overlapping ridgelines, wooded shoreline and small settlements across the lake.
+void shore(){
+    for(int layer=0;layer<4;layer++){
+        float l=float(layer);
+        auto edge=[&](int i,float t){
+            float a=tau*i/1024.f;
+            float radius=476+151*l+24*sinf(8*a+2*l)+12*cosf(13*a-l);
+            float wave=.49f+.24f*cosf(5*a+3*l)+.126f*sinf(13*a-l)+.072f*sinf(24*a+4*l)+.035f*sinf(57*a-l)+.017f*sinf(108*a+3*l)+.01f*cosf(a*229);
+            float z=5+9*l+(23+18*l)*wave;
+            return dir(a)*(radius+72*t)+up*(t*z-1);
+        };
+        Color palette[]={0x487355,0x597971,0x5b7c87,0x7896a8};
+        for(int i=0;i<1024;i++){
+            for(int j=0;j<4;j++){
+                float lower=j*.25f,higher=lower+.25f;
+                V q=edge(i,lower),r0=edge(i+1,lower),s=edge(i+1,higher),t=edge(i,higher);
+                float light=.92f+.092f*sinf(i*.053f+l)+.043f*sinf(i*.17f+l)+.018f*sinf(i*.483f)+.034f*j;
+                quad(q,r0,s,t,palette[layer],light);
+            }
+            if(layer==0){
+                V base=edge(i,0);base.z=-.72f;
+                float h=2+5*rnd();
+                V x=up.cross(base.unit())*(2.2f+1.6f*rnd());
+                Color leaves=rnd()>.5f?0x46673f:0x50713d;
+                face(base-x,base+x,base+up*h,leaves,.89f+.23f*rnd());
+                if(sinf(i*.18f)>.54f&&rnd()>.32f){
+                    at(base-base.unit()*5,tau*i/1024);
+                    float roofHeight=2.7f+rnd()*3;
+                    box({0,0,roofHeight*.5f},{3.74f,5.51f,roofHeight},rnd()>.5f?0xe6dcc6:0xd9c699);
+                    for(float k:{-1.f,1.f})quad({-2,k*3,roofHeight},{2,k*3,roofHeight},{2,0,roofHeight+1.36f},{-2,0,roofHeight+1.36f},0x9e5942);
+                    at();
                 }
             }
         }

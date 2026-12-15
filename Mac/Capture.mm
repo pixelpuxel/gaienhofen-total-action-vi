@@ -1,6 +1,7 @@
 // Reproducible gameplay screenshots. Uses the same Metal pipelines and HUD as the app.
 #define SEE_CAPTURE
 #include "main.mm"
+#include "../Source/Seefahrt/SeeFlightTest.h"
 
 @implementation SeeView (Snapshots)
 -(void)saveShot:(NSString*)name{
@@ -55,6 +56,32 @@
         scene.tick(1.f/30.f,{});
     }
 }
+-(void)highlights{
+    scene.stamps=0;scene.reset();scene.startIntro();
+    for(int i=0;i<174;i++){
+        [self saveShot:nil];
+        scene.tick(1.f/30.f,{});
+    }
+    scene.introTime=6;
+    TestRoute route;
+    for(int i=0;i<15000&&scene.stage<Scene::total;i++){
+        scene.tick(1.f/60,route.next(scene));
+        if(i%2==0&&(i<243||(scene.stage==2&&scene.clock<8.5f)||(scene.stage==3&&scene.clock<12)||
+                   (scene.stage==10&&!scene.mode&&flat(scene.hero,scene.boat.p)<12)||
+                   (scene.stage==11&&flat(scene.boat.p,scene.route[10])<22)||
+                   (scene.stage==15&&flat(scene.pos(),scene.goal())<32))){
+            float original=scene.cam;
+            if(scene.stage==2)scene.cam-=.94f*clamp((8.5f-scene.clock)*.32f,0,1);
+            [self saveShot:nil];
+            scene.cam=original;
+        }
+    }
+    if(scene.stage!=Scene::total)exit(4);
+    for(int i=0;i<60;i++){
+        [self saveShot:nil];
+        Keys k;k.space=true;k.look=-.019f;scene.tick(1.f/30.f,k);
+    }
+}
 -(void)series{
     auto& g=scene;
     g.stamps=0;g.time=1.5f;
@@ -73,6 +100,8 @@
     [self saveShot:@"Zum-Wagen"];
     g.stage=2;g.clock=9.6f;g.mode=1;g.car={{60,34,.09f},0,12.4f};g.cam=.07f;g.pitch=.19f;
     [self saveShot:@"Uferfahrt"];
+    g.cam=-.87f;g.pitch=.121f;g.zoom=.829f;[self saveShot:@"Sportwagen"];
+    g.cam=2.41f;[self saveShot:@"Front"];g.zoom=1;
     g.mode=0;g.stage=10;g.car.p={80,35,.09f};g.clock=71.4f;g.hero={81,62,.09f};g.cam=g.heading=2.06f;g.pitch=.32f;
     [self saveShot:@"Am-Steg"];
     g.mode=2;g.stage=15;g.clock=102.5f;g.boat={{-2,72,-.42f},.07f,16.3f};g.cam=-.27f;g.pitch=.21f;
@@ -85,6 +114,6 @@ int main(int argc,char** argv){
     @autoreleasepool{
         [NSApplication sharedApplication];
         SeeView* view=[[SeeView alloc] initWithFrame:NSMakeRect(0,0,1280,720) device:MTLCreateSystemDefaultDevice()];
-        view.paused=YES;[view setup];if(argc>1&&std::string(argv[1])=="--intro")[view introFilm];else [view series];
+        view.paused=YES;[view setup];if(argc>1&&std::string(argv[1])=="--intro")[view introFilm];else if(argc>1&&std::string(argv[1])=="--highlights")[view highlights];else [view series];
     }
 }

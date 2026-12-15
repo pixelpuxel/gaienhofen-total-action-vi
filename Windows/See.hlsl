@@ -67,12 +67,15 @@ float4 campusFrag(Out fragmentIn): SV_Target {    float3 c=fragmentIn.color;
         float fine=lakeNoise(p*float2(1.7,6.8)+float2(.3*t,-.55*t));
         float ripple=wave*.64+fine*.36;
         float foam=pow(saturate((ripple-.58f)*3.2f),4.f);
-        c=lerp(float3(.0,.68,.67),float3(.015,.31,.57),smoothstep(52.f,125.f,p.y));
+        c=lerp(float3(.056,.564,.539),float3(.075,.3,.49),smoothstep(52.f,135.f,p.y));
+        float glare=pow(saturate(1-abs(delta.z)/len),6.f);
+        c=lerp(c,float3(.36,.63,.89),glare*.42f);
+        c+=float3(.65,.77,.71)*pow(saturate((fine-.665f)*4.7f),8.f)*wave;
         c+=float3(.11,.19,.24)*(ripple-.34)+foam*.64f;
         c+=pow(1-saturate(-delta.z/len),5.f)*float3(.11,.18,.21);
     }else if(n.z>.98f&&height<.1f&&height>=0.f&&c.y>c.x*1.14f){
         float turf=lakeNoise(p*.51f)*.1f+lakeNoise(p*.108f)*.16f+.84f;
-        c*=turf+detail*grain*.25f;
+        c*=turf+detail*grain*.33f; c=lerp(c,float3(.334,.411,.208),.14f);
         c+=float3(.02,.04,.008)*smoothstep(.41,.9,lakeNoise(p*6.f));
     }else if(n.z>.98f&&((height>.02f&&height<.051f&&c.x>.45f)||(height>5.395&&height<5.43))){
         c*=tile(p*float2(2.5,4.7),.085f,detail)+grain*.045f*detail;
@@ -87,14 +90,16 @@ float4 campusFrag(Out fragmentIn): SV_Target {    float3 c=fragmentIn.color;
         c*=tile(float2(p.x*3.9f,height*4.6f),.13f,detail);
     }else if(height<.10f&&height>=0.f)c+=grain*.07f*detail;
     else if(c.y>c.x*1.14f&&c.y>c.z*1.4f){
-        float leaves=lakeNoise(p*3.3f+height)*.32f+lakeNoise(p*15.f-height)*.16f;
+        float leaves=lakeNoise(p*3.3f+height)*.35f+lakeNoise(p*15.f-height)*.14f;
+        float flecks=lakeNoise(plane*float2(12,21)+p*6.2f);
+        c*=.81f+.38f*flecks+detail*grain*.16f;
         c*=.77f+leaves;
         c+=float3(.025f,.042f,.001f)*smoothstep(.31f,.45f,leaves);
     }
     else c+=grain*.025f*detail;
     c*=lerp(float3(.57,.68,.81),float3(1,.995,.98),1-(1-light)*mask);
     c=film(c);
-    c=lerp(c,float3(.56,.77,.94),1-exp(-max(0.f,len-90)*.00057));
+    c=lerp(c,float3(.617,.779,.924),1-exp(-max(0.f,len-90)*.00083));
     return float4(c,1);
 }
 Sky horizon(uint i: SV_VertexID){
