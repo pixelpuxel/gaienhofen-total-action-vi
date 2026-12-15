@@ -14,7 +14,7 @@ ZIP entpacken, **Gaienhofen Total Action VI.exe** öffnen und mit **W** loslaufe
 
 ![Die Bühne des Albrecht-Dürer-Saals bei der Schulpremiere](docs/images/Premiere.jpg)
 
-Noch stehen Teller auf den Mensatischen. Heute Abend soll hier der erste Film eurer Klasse laufen. Du öffnest den Projektor. **Die Filmrolle ist leer.** Bis zur Premiere habt ihr noch einen Nachmittag. Drei Szenen fehlen, und die halbe Schule hat schon Karten.
+Noch stehen Teller auf den Mensatischen. Heute Abend soll hier der erste Film eurer Klasse laufen. Du öffnest den Projektor. **Die Filmrolle ist leer.** Bis zur Premiere habt ihr noch einen Nachmittag. Sieben Szenen fehlen, und die halbe Schule hat schon Karten.
 
 **So fängst du an** · Lauf im Albrecht-Dürer-Saal mit **W** auf den goldenen Kreis zu. Wird er türkis, drücke **E**. Hinter dem Projektor liegt die Filmklappe. Hol sie und dreh dich mit den Pfeiltasten zum Ausgang. Der kleine Pfeil unter dem Auftrag weist dir den Weg. Mit **H** kannst du jederzeit die Geschichte nachlesen.
 
@@ -22,13 +22,23 @@ Noch stehen Teller auf den Mensatischen. Heute Abend soll hier der erste Film eu
 | --- | --- |
 | ![Mittags im AD-Saal](docs/images/Mensa.jpg) | ![Publikum im AD-Saal](docs/images/AD-Saal.jpg) |
 
-### Drei Szenen bis zum Abspann
+### Sieben Szenen bis zum Abspann
 
 1. **Turnhalle** · Hol dir den Basketball. Stell dich in den Wurfkreis und drücke **E**, wenn der Punkt im grünen Feld ist. Daneben? Versuch es noch einmal.
 2. **Schulhaus** · Geh die Treppe zur Terrasse hoch. Im Forum liegt der Farbschlüssel. Finde im Kunstraum die passenden Folien für See, Sonne und Ufer.
 3. **Schloss** · Überquere die Schlossbrücke, untersuche das Album und stelle das alte Bild scharf. Auch hier zählt dein Timing.
+4. **Pausenhof** · Nimm die Kreide beim Rucksack und spring mit der **Leertaste** in jedes der drei Felder. Am Pausentisch wartet die Kamera.
+5. **Kirchturm** · Drücke am Turm **E** und halte **W**. Über 150 Stufen kommst du zur Aussichtsgalerie. Schau dich mit **A** und **D** um. Mit **E** nimmst du das Panorama auf, ein zweites **E** bringt dich nach unten.
+6. **Sportplatz** · Hol dir den Staffelstab, halte **Umschalt** und sprinte durch vier Tore auf der roten Laufbahn. Die Staffel hat eine eigene Stoppuhr.
+7. **Segel-AG** · Schnapp dir die Schwimmweste. Geh über den Steg zur Jolle und steig mit **E** ein. Mit **W** ziehst du das Segel an. **A** und **D** steuern, die Leertaste bremst. Folge den vier Bojen am Schulgelände und lege mit **E** wieder an.
 
-Dann zurück über die Brücke und die Treppe runter. Im AD-Saal ist alles umgebaut. Leg den Film ein und gib an der Bühne mit **E** das Startsignal. Der Vorführraum füllt sich mit Licht und auf der Leinwand laufen eure Szenen.
+**Zurück im AD-Saal** · Die Tische sind weg, eure Gäste sitzen schon auf ihren Plätzen. Leg den Film ein und gib an der Bühne mit **E** das Startsignal. Auf der Leinwand laufen alle sieben Szenen als kurzer Animationsfilm.
+
+| Die Spur im Pausenhof | Hoch hinaus |
+| --- | --- |
+| ![Kreidefelder im Pausenhof](docs/images/Pausenhof.jpg) | ![Die Wendeltreppe](docs/images/Treppe.jpg) |
+| ![Der Blick vom Turm zum See](docs/images/Ausblick.jpg) | ![Staffellauf](docs/images/Staffel.jpg) |
+| ![Der Weg zum Boot](docs/images/Wassersport.jpg) | ![Die Jolle vor der Schule](docs/images/Jolle.jpg) |
 
 | Den Wurf treffen | Die Farben finden |
 | --- | --- |
@@ -37,7 +47,7 @@ Dann zurück über die Brücke und die Treppe runter. Im AD-Saal ist alles umgeb
 
 **Wie schnell schafft ihr die Premiere?** Die Uhr startet beim ersten Blick in den Projektor. Tauscht die Tastatur und drückt **N** für die Revanche.
 
-Nach dem Film kannst du über den Ausgang wieder auf den Campus. Finde acht Taler, probiere das rote Coupé aus oder nimm das Boot am Steg. Der Spielbereich bleibt auf dem Schulgelände und im nahen Uferwasser. Für die Geschichte brauchst du kein Fahrzeug.
+Nach dem Film kannst du über den Ausgang wieder auf den Campus. Finde acht Taler, steige noch einmal auf den Turm, probiere das rote Coupé aus oder nimm das Motorboot am östlichen Steg. Der Spielbereich bleibt auf dem Schulgelände und im nahen Uferwasser.
 
 ## Spielen auf Windows
 
@@ -53,7 +63,9 @@ Die EXE ist ein eigenständiges Direct3D-Spiel. Sie braucht keine Installation m
 | --- | --- |
 | ![Start der Windows-Version](docs/images/windows/Start.jpg) | ![In der Turnhalle](docs/images/windows/Turnhalle.jpg) |
 | ![Im Forum](docs/images/windows/Forum.jpg) | ![Im Kunstraum](docs/images/windows/Atelier.jpg) |
-| ![Im Schloss](docs/images/windows/Schloss.jpg) | ![Die Premiere läuft](docs/images/windows/Ziel.jpg) |
+| ![Im Schloss](docs/images/windows/Schloss.jpg) | ![Im Hof](docs/images/windows/Hof.jpg) |
+| ![Über den Dächern](docs/images/windows/Turm.jpg) | ![Auf der Laufbahn](docs/images/windows/Staffel.jpg) |
+| ![Mit der Jolle](docs/images/windows/Jolle.jpg) | ![Die Premiere läuft](docs/images/windows/Ziel.jpg) |
 
 ## Spielen auf dem Mac
 
@@ -145,8 +157,8 @@ Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und dr�
 
 ### Eine eigene Mission bauen
 
-- [SeeMissions.h](Source/Seefahrt/SeeMissions.h) ordnet die 29 Schritte der Premiere. Jeder Eintrag enthält Raum, Ziel in Metern, Aktion, Titel und Spielhinweis. Eine Tür kann den nächsten Raum angeben.
-- [SeeRooms.inl](Source/Seefahrt/SeeRooms.inl) gestaltet die Räume mit ihren Möbeln. [SeeStory.inl](Source/Seefahrt/SeeStory.inl) steuert Interaktionen und Film. Die Türen wechseln direkt zwischen den Spielbereichen. Es gibt bisher eine Story.
+- [SeeMissions.h](Source/Seefahrt/SeeMissions.h) ordnet die 63 Schritte der Premiere. Jeder Eintrag enthält Raum, Ziel in Metern, Aktion, Titel und Spielhinweis. Eine Tür kann den nächsten Raum angeben.
+- [SeeRooms.inl](Source/Seefahrt/SeeRooms.inl) gestaltet die Räume mit ihren Möbeln. [SeeStory.inl](Source/Seefahrt/SeeStory.inl) steuert Interaktionen und Film. [SeeDecor.inl](Source/Seefahrt/SeeDecor.inl) ergänzt die Ausstattung. In [SeeOutdoors.inl](Source/Seefahrt/SeeOutdoors.inl) stehen Turmaufstieg, Sprint und Segeln. Die Türen wechseln direkt zwischen den Spielbereichen. Es gibt bisher eine Story.
 - Beim Einfügen neuer Schritte auch die Szenenzähler in [SeeHud.h](Source/Seefahrt/SeeHud.h), die Aufnahmen und die [Teststrecke](Source/Seefahrt/SeeFlightTest.h) prüfen.
 - [SeeCampus.inl](Source/Seefahrt/SeeCampus.inl) beschreibt die Geländeebenen, [SeeTrees.inl](Source/Seefahrt/SeeTrees.inl) die Bäume und [SeeMode.cpp](Source/Seefahrt/SeeMode.cpp) die Anbindung an Unreal.
 - `./Tests/check.sh` prüft Intro, Steuerung, Brückenhöhe und die komplette Premiere mit simulierten Tasteneingaben. Nach dem Bau der Mac-App erzeugt `./Mac/capture.sh` neue Aufnahmen im Ordner `Ansichten`.
@@ -155,4 +167,4 @@ Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und dr�
 
 Für dieses unabhängige Spiel wurden die Außenansichten nach dem [Schulcampus](https://schloss-gaienhofen.de/schulcampus/), dem [Campuspfad](https://schloss-gaienhofen.de/campuspfad/), der [Sportanlage](https://schloss-gaienhofen.de/sportplatz-sanierung/) und dem [Marstall](https://schloss-gaienhofen.de/sanierung-des-marstallgebaeudes/) selbst modelliert. Die [Terrasse](https://schloss-gaienhofen.de/wp-content/uploads/2021/09/Einweih13-scaled.jpg) und die [Gegenansicht der Brücke](https://schloss-gaienhofen.de/wp-content/uploads/2026/09/Jubilaeum80-2026-09-18.jpg) halfen bei der Anordnung der Ebenen.
 
-Wege, Höhen, Entfernungen und Ufer sind für das Spiel angepasst. Für den AD-Saal standen [die Mensa und die Bühne](https://schloss-gaienhofen.de/kunst-und-kueche/) Pate. Die [Aufnahmen vom Schulleben](https://schloss-gaienhofen.de/schule-als-lebensraum/) und vom [Sport](https://schloss-gaienhofen.de/sport/) lieferten Details für die Innenräume. Die Räume, Türen und Wege im Spiel sind frei gestaltet und bilden keinen realen Gebäudeplan ab. Figuren und Geschichte sind erfunden. Das Spiel ist ein unabhängiges Freizeitprojekt ohne Verbindung zur Schule oder zu Rockstar Games.
+Wege, Höhen, Entfernungen und Ufer sind für das Spiel angepasst. Für den AD-Saal standen [die Mensa und die Bühne](https://schloss-gaienhofen.de/kunst-und-kueche/) Pate. Die [Aufnahmen vom Schulleben](https://schloss-gaienhofen.de/schule-als-lebensraum/) und vom [Sport](https://schloss-gaienhofen.de/sport/) lieferten Details für die Innenräume. Für die Jollen und Schwimmwesten haben wir die [Wassersportfotos der Schule](https://schloss-gaienhofen.de/schulleben/wassersport/) angesehen. Der begehbare Aussichtsturm mit Wendeltreppe ist erfunden. Die Räume, Türen und Wege sind frei gestaltet und bilden keinen realen Gebäudeplan ab. Figuren und Geschichte sind erfunden. Das Spiel ist ein unabhängiges Freizeitprojekt ohne Verbindung zur Schule oder zu Rockstar Games.
