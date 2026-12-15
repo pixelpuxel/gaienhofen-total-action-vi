@@ -1,0 +1,22 @@
+GAIENHOFEN TOTAL ACTION VI
+Windows 10 / 11 (x64) mit DirectX 11
+
+Entpacke die ZIP-Datei und starte Gaienhofen Total Action VI.exe.
+Alle Spieldaten sind enthalten. Du brauchst keinen Launcher.
+
+H zeigt den Auftrag. Lauf mit W und Umschalt zum Schloss.
+Nimm rechts die Treppe. Mit E steigst du in den roten Wagen.
+Fahre durch acht Tore. Am Hafen mit E aussteigen und am Steg
+mit E ins Boot wechseln. Noch fünf Bojentore bis zum Ziel!
+
+WASD    Bewegen und fahren       Leertaste    Springen oder bremsen
+Maus    Ziehen zum Umschauen     Pfeiltasten  Umschauen
+L       Lageplan                 M            Luftbild oder zurück
+F       Fotoansichten            C            Kameraabstand
+P       Pause                    H            Auftrag
+R       Zurücksetzen             N            Neue Runde
+I       Intro nochmal            Esc          Beenden
+F11     Vollbild umschalten
+
+Bestzeit und Taler bleiben auf deinem PC gespeichert.
+https://github.com/pixelpuxel/gaienhofen-total-action-vi
