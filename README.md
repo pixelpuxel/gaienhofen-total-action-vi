@@ -2,7 +2,15 @@
 
 [![Überflug über den Campus und animierter Spieltitel](docs/images/Intro.webp)](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Intro.mp4)
 
-**[Auf dem Mac spielen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip)** · [Intro ansehen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Intro.mp4) · [Installation per KI](#installation-per-ki) · [Unreal-Projekt öffnen](#unreal-engine)
+## [▶ Für Windows herunterladen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-Windows-x64.zip)
+
+**Windows 10 oder 11 · 64 Bit · DirectX 11**
+
+ZIP entpacken, **Gaienhofen Total Action VI.exe** öffnen und mit **W** loslaufen. Du spielst offline, ohne Launcher oder Anmeldung.
+
+[Spielszenen ansehen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Gameplay.mp4) · [Mac mit M-Chip](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) · [Installation per KI](#installation-per-ki) · [Unreal-Projekt](#unreal-engine)
+
+![Das rote Coupé im Spiel](docs/images/Sportwagen.jpg)
 
 ## Der letzte Brief
 
@@ -25,32 +33,50 @@ Du stehst auf der anderen Seite der Schlossbrücke. Unten wartet der rote Flitze
 | --- | --- |
 | ![Der rote Wagen am See](docs/images/Uferfahrt.jpg) | ![Im Motorboot auf dem See](docs/images/Regatta.jpg) |
 
-**Schaffst du es in unter zwei Minuten?** Der Testfahrer braucht 1:50,81. Gib nach der Runde die Tastatur weiter. Mit **N** startet die Revanche.
+**Schaffst du es in unter zwei Minuten?** Die Windows-Testfahrt schafft 1:45,0. Gib nach der Runde die Tastatur weiter. Mit **N** startet die Revanche.
 
 Lieber auf Schatzsuche? Lass den Brief erst mal liegen. Auf dem Campus warten **acht goldene Taler**. Tipp für die Suche an der Brücke – du kannst oben drüber und unten durch.
 
-## Auf dem Mac spielen
+## Spielen auf Windows
 
-Der [Download für Apple Silicon](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest) enthält die fertige Metal-App für Macs mit M-Chip ab macOS 13. Du brauchst dafür weder Unreal noch ein Konto. Entpacke die ZIP-Datei, ziehe **Gaienhofen Total Action VI** in deinen Programme-Ordner und öffne das Spiel.
+1. Lade die [Windows-ZIP](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-Windows-x64.zip) herunter. Der grüne „Code“-Knopf auf GitHub enthält die Projektdateien für Entwickler.
+2. Rechtsklick auf das ZIP-Archiv, **Alle extrahieren** auswählen und den neuen Ordner öffnen.
+3. Doppelklick auf **Gaienhofen Total Action VI.exe**. Drücke **F11** für Vollbild, **H** für den Auftrag und **Esc** zum Beenden.
 
-Die App ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start einer heruntergeladenen Kopie blockieren. Lass die Schutzfunktionen eingeschaltet. Mit Xcode und den Metal-Werkzeugen kannst du die App aus dem [Quellcode der Version](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest) selbst bauen. Öffne dafür im entpackten Projektordner ein Terminal und führe `./Mac/build.sh` aus.
+Die EXE ist ein eigenständiges Direct3D-Spiel. Sie braucht keine Installation mit Administratorrechten. Die Windows-Datei ist nicht digital signiert. Bei einer Warnung lass den Windows-Schutz eingeschaltet. Ein eigener Bau mit Visual Studio ist [weiter unten](#selbst-bauen) beschrieben. Die [Release-Seite](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest) enthält die SHA-256-Prüfsummen für beide Plattformen.
 
-### Installation per KI
+### Echte Bilder aus der Windows-Version
 
-Kopiere den folgenden Auftrag in einen Agenten, der auf deinem Mac Programme installieren darf.
+| Der Auftrag | Der Wagen |
+| --- | --- |
+| ![Windows-Start auf der Terrasse](docs/images/windows/Start.jpg) | ![Einsteigen beim Schloss](docs/images/windows/Wagen.jpg) |
+| ![Boot auf dem See](docs/images/windows/Boot.jpg) | ![Seepost zugestellt](docs/images/windows/Ziel.jpg) |
+
+## Spielen auf dem Mac
+
+Entpacke die [Mac-ZIP](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) und ziehe **Gaienhofen Total Action VI** in den Programme-Ordner. Die Metal-App ist für Apple Silicon ab macOS 13 gebaut. Sie ist lokal signiert und nicht von Apple notarisiert. Falls macOS den Start blockiert, lass den Schutz eingeschaltet. Du kannst sie mit Xcode aus dem Quellcode bauen.
+
+## Installation per KI
+
+Kopiere den folgenden Auftrag in einen Agenten, der auf deinem Computer Programme installieren darf.
 
 ```text
 Installiere Gaienhofen Total Action VI von
 https://github.com/pixelpuxel/gaienhofen-total-action-vi
-Prüfe zuerst, ob ich einen Mac mit Apple Silicon und macOS 13 oder neuer habe.
-Lade aus demselben neuesten GitHub-Release die Dateien SHA256SUMS und
-Gaienhofen-Total-Action-VI-macOS-arm64.zip. Vergleiche die SHA-256-Prüfsumme.
-Bei Abweichung abbrechen. Entpacke die App in einen neuen temporären Ordner
-und prüfe sie mit codesign --verify --deep --strict. Die Signatur ist ad hoc.
-Kopiere die App nach ~/Applications, ohne etwas zu überschreiben.
-Starte das Spiel und erkläre mir die ersten Schritte. Verwende kein sudo,
-entferne keine Quarantäne und lass die macOS-Schutzfunktionen aktiv.
-Falls macOS den Start blockiert, erkläre mir den lokalen Bau mit Xcode.
+Prüfe zuerst Betriebssystem und Prozessor. Verwende nur das neueste stabile
+Release dieses Repositories. Lade SHA256SUMS und das passende Archiv daraus.
+Windows 10/11 x64 mit DirectX 11 → Gaienhofen-Total-Action-VI-Windows-x64.zip
+Mac mit Apple Silicon ab macOS 13 → Gaienhofen-Total-Action-VI-macOS-arm64.zip
+Bei anderem System bitte abbrechen und erklären, was fehlt.
+Vergleiche SHA-256 mit dem Eintrag für das Archiv. Bei Abweichung abbrechen.
+Entpacke es in einen neuen Ordner und prüfe den Inhalt.
+Windows: Kopiere das Spiel nach %LOCALAPPDATA%\Programs\Gaienhofen Total Action VI
+und erstelle eine Verknüpfung zur EXE im Startmenü.
+Mac: Prüfe die App mit codesign --verify --deep --strict und kopiere sie
+nach ~/Applications. Die Mac-Signatur ist ad hoc, die Windows-EXE unsigniert.
+Nichts überschreiben, keine Adminrechte verwenden und Schutzfunktionen
+eingeschaltet lassen. Bei einer Sperre bitte anhalten und die Meldung erklären.
+Starte sonst das Spiel und zeig mir die Steuerung für die erste Mission.
 ```
 
 ## Steuerung
@@ -61,16 +87,17 @@ Falls macOS den Start blockiert, erkläre mir den lokalen Bau mit Xcode.
 | **Umschalt** | Sprinten |
 | **Leertaste** | Intro überspringen, springen oder bremsen |
 | **E** | Einsteigen oder aussteigen. Mit dem Boot zuerst an einen Steg fahren |
-| **Pfeiltasten** | Umschauen. In der Mac-App geht auch Ziehen mit der Maus, in Unreal genügt eine Mausbewegung |
+| **Pfeiltasten** | Umschauen. Unter Windows und macOS geht auch Ziehen mit der Maus, in Unreal genügt eine Mausbewegung |
 | **C** | Kameraabstand wechseln |
 | **H** / **P** | Auftrag lesen / Pause |
 | **L** | Lageplan mit zwölf Stationen |
 | **F** / **M** | Acht Fotoansichten / Luftbild öffnen oder zur Spielfigur zurück |
 | **A D** / **W S** | In der Luftansicht drehen / zoomen. Die Uhr wartet |
 | **R** / **N** | Figur oder Fahrzeug zurücksetzen / neue Runde |
+| **F11** | Vollbild in der Windows-App |
 | **I** / **Esc** | Intro erneut abspielen / beenden |
 
-Die Mac-App merkt sich deine Bestzeit und die Taler. In Unreal gelten sie für die laufende Sitzung.
+Windows und Mac speichern Bestzeit und Taler lokal. In Unreal gelten sie für die laufende Sitzung.
 
 ## Rundgang am See
 
@@ -91,11 +118,22 @@ Die ersten Aufnahmen der Mac-Version zeigen die Wege und die beiden Ebenen am Sc
 | ![Weg zum Auto](docs/images/Zum-Wagen.jpg) | ![Auf der Brücke](docs/images/Auf-der-Bruecke.jpg) |
 | ![Am Steg](docs/images/Am-Steg.jpg) | ![Vom See aus gesehen](docs/images/Vom-See.jpg) |
 
+## Selbst bauen
+
+Entpacke den Quellcode aus dem [Release](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest) oder klone das Projekt. Die beiden eigenständigen Spiele verwenden denselben C++-Code für die Karte, die Figuren, die Fahrzeuge und die Mission.
+
+- **Windows x64** · Installiere Visual Studio 2022 oder die Build Tools mit „Desktopentwicklung mit C++“ und dem Windows SDK. Starte `Windows\build.cmd`. Die EXE liegt danach in `Windows\Build`. Mit `Windows\build.cmd test` laufen auch die Streckentests und eine Direct3D-Testfahrt mit fünf Bildschirmaufnahmen. [Windows-Testläufe auf GitHub](https://github.com/pixelpuxel/gaienhofen-total-action-vi/actions/workflows/windows.yml)
+- **Apple Silicon** · Führe mit Xcode und den Metal-Werkzeugen `./Mac/build.sh` im Projektordner aus. Die App liegt danach direkt neben dem Projekt.
+
 ## Unreal Engine
 
-Das C++-Projekt [Seefahrt.uproject](Seefahrt.uproject) ist für Unreal Engine 5.9 eingerichtet. Auf dem Mac brauchst du zusätzlich Xcode und die Metal-Werkzeuge. Starte im Projektordner `./Unreal-Start.command`. Beim ersten Lauf werden das Modul und das Material gebaut. Anschließend öffnet sich die Spielwelt im Spielmodus des Unreal Editors. Für eine eigene Installation setze `UE_ROOT` auf das Versionsverzeichnis mit dem Unterordner `Engine`.
+Das separate [Unreal-Projekt](Seefahrt.uproject) nutzt Unreal Engine 5.9. Der erste Aufbau erzeugt das C++-Modul und das Material und startet das Spiel im Spielmodus des Unreal Editors.
 
-Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und drückst **Play**. Erst beim Start entstehen die Gebäude, Wege, Bäume und Fahrzeuge in der Entry-Map. Die beiden Fassungen teilen sich die Spielwelt und die Regeln. Die Bilder oben stammen aus der Metal-Fassung. Licht, Wasser und Farben können sich unterscheiden.
+- Unter **Windows** benötigst du die Engine, Visual Studio mit „Spieleentwicklung mit C++“ und das Windows SDK. Öffne [Unreal-Start.cmd](Unreal-Start.cmd). Der Windows-Test auf GitHub prüft die eigenständige EXE. Der Unreal-Start unter Windows ist noch ungetestet.
+- Auf dem **Mac** brauchst du die Engine, Xcode und die Metal-Werkzeuge. Starte im Projektordner `./Unreal-Start.command`.
+- Bei einem eigenen Installationsort setze `UE_ROOT` auf das Versionsverzeichnis mit dem Unterordner `Engine`. Der optionale Schalter `-SeeTest` spielt die Strecke automatisch durch und legt die Aufnahmen unter `Saved` ab.
+
+Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und drückst **Play**. Erst beim Start entstehen die Gebäude, Wege, Bäume und Fahrzeuge in der Entry-Map. Die Windows-Galerie stammt aus der Direct3D-Fassung. Die anderen Bilder und Filme zeigen die Metal-Fassung. Licht, Wasser und Farben können sich unterscheiden.
 
 ### Einen eigenen Kurs bauen
 
