@@ -15,11 +15,11 @@ if [[ ! -r "$build" || ! -x "$app" || ! -s "$root/Engine/Binaries/DotNET/UnrealB
 fi
 project="$PWD/Seefahrt.uproject"
 mkdir -p Saved/Logs
-if [[ ! -s Binaries/Mac/UnrealEditor-Seefahrt.dylib || -n "$(find Source Seefahrt.uproject -type f -newer Binaries/Mac/UnrealEditor-Seefahrt.dylib -print -quit)" || "${REBUILD:-0}" == 1 ]]; then
+if [[ ! -s Binaries/Mac/libUnrealEditor-Seefahrt.dylib || -n "$(find Source Seefahrt.uproject -type f -newer Binaries/Mac/libUnrealEditor-Seefahrt.dylib -print -quit)" || "${REBUILD:-0}" == 1 ]]; then
   /bin/bash "$build" SeefahrtEditor Mac Development "-Project=$project" -WaitMutex -MaxParallelActions=4
 fi
-if [[ ! -s Content/See/M_See.uasset || Content/Material.py -nt Content/See/M_See.uasset ]]; then
-  "$app" "$project" -run=pythonscript "-script=$PWD/Content/Material.py" -unattended -nosplash -nop4 -NoSound -AllowCommandletRendering "-abslog=$PWD/Saved/Logs/SeeMaterial.log"
+if [[ ! -s Content/See/M_See.uasset || Content/Material.py -nt Content/See/M_See.uasset || Content/Surface.hlsl -nt Content/See/M_See.uasset ]]; then
+  "$app" "$project" -run=pythonscript "-script=$PWD/Content/Material.py" -unattended -nosplash -nop4 -NoSound -nullrhi -NoShaderCompile -corelimit=3 -NSAppSleepDisabled YES "-abslog=$PWD/Saved/Logs/SeeMaterial.log"
   test -s Content/See/M_See.uasset
 fi
 if [[ "${1:-}" == --build-only ]]; then exit 0; fi

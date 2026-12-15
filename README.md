@@ -164,7 +164,6 @@ Entpacke den Quellcode aus dem [Release](https://github.com/pixelpuxel/gaienhofe
 
 - **Windows x64** · Installiere Visual Studio 2022 oder die Build Tools mit „Desktopentwicklung mit C++“ und dem Windows SDK. Starte `Windows\build.cmd`. Die EXE liegt danach in `Windows\Build`. Mit `Windows\build.cmd test` laufen auch die Streckentests und eine Direct3D-Testfahrt mit Bildschirmaufnahmen der Innenräume. [Windows-Testläufe auf GitHub](https://github.com/pixelpuxel/gaienhofen-total-action-vi/actions/workflows/windows.yml)
 - **Apple Silicon** · Führe mit Xcode und den Metal-Werkzeugen `./Mac/build.sh` im Projektordner aus. Die App liegt danach direkt neben dem Projekt.
-
 - **iPhone** · Öffne [Gaienhofen.xcodeproj](iOS/Gaienhofen.xcodeproj) in Xcode. Wähle das Schema Gaienhofen und einen iPhone-Simulator und starte mit ⌘R. Für einen eigenen Geräte-Build wählst du dein Team und eine eigene Bundle-ID. Die App verwendet die gemeinsame C++-Spiellogik und den Metal-Shader der Mac-Version. Für den automatischen Durchlauf setze im Debug-Schema unter Run → Arguments die Umgebungsvariable `SEE_TEST` auf `63`. Im App-Container protokolliert `tmp/route.txt` den letzten Missionsschritt und den Eingabetest. Entferne die Variable für normales Spielen.
 
 ## Unreal Engine
@@ -174,6 +173,8 @@ Das separate [Unreal-Projekt](Seefahrt.uproject) nutzt Unreal Engine 5.9. Der er
 - Unter **Windows** benötigst du die Engine, Visual Studio mit „Spieleentwicklung mit C++“ und das Windows SDK. Öffne [Unreal-Start.cmd](Unreal-Start.cmd). Der Windows-Test auf GitHub prüft die eigenständige EXE. Der Unreal-Start unter Windows ist noch ungetestet.
 - Auf dem **Mac** brauchst du die Engine, Xcode und die Metal-Werkzeuge. Starte im Projektordner `./Unreal-Start.command`.
 - Bei einem eigenen Installationsort setze `UE_ROOT` auf das Versionsverzeichnis mit dem Unterordner `Engine`. Der optionale Schalter `-SeeTest` spielt die Strecke automatisch durch und legt die Aufnahmen unter `Saved` ab.
+
+Im Mac-Test mit Unreal Engine 5.9 hat die Mission ohne Grafikausgabe alle 63 Schritte bis zur Premiere abgeschlossen. Du kannst diesen Test nach dem Aufbau mit `./Unreal-Start.command -SeeTest -unattended -NoSound -nullrhi -NoShaderCompile -corelimit=3` wiederholen. In `Saved/Logs/SeeGame.log` steht bei Erfolg `Seefahrt: PASS`. Für Aufnahmen brauchst du einen Lauf mit Grafikausgabe.
 
 Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und drückst **Play**. Erst beim Start entstehen die Gebäude, Wege, Bäume und Fahrzeuge in der Entry-Map. Die Windows-Galerie stammt aus der Direct3D-Fassung. Die anderen Bilder und Filme zeigen die Metal-Fassung. Licht, Wasser und Farben können sich unterscheiden.
 
