@@ -106,6 +106,11 @@ Windows und Mac speichern Bestzeit und Taler lokal. In Unreal gelten sie für di
 
 Die ersten Aufnahmen der Mac-Version zeigen die Wege und die beiden Ebenen am Schloss. Sie stammen aus einer früheren Version mit einer anderen Mission.
 
+| Die erste Terrasse | Am Schloss |
+| --- | --- |
+| ![Erster Blick von der Terrasse](docs/images/original/Start.jpg) | ![Schlossportal](docs/images/original/Portal.jpg) |
+| ![Die erste Schlossbrücke](docs/images/original/Schlossbruecke.jpg) | ![Die Terrasse](docs/images/original/Terrasse.jpg) |
+
 | Campus | Sportplatz |
 | --- | --- |
 | ![Campus vom See](docs/images/original/Campus.jpg) | ![Rundbahn und Sportplatz](docs/images/original/Sportplatz.jpg) |
