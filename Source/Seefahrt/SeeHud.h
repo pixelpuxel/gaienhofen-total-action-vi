@@ -24,16 +24,22 @@ struct Overlay {
         V p=g.pos(),q=g.goal();
         int n=0;for(int i=0;i<8;i++)if(g.stamps&(1<<i))n++;
         const Color paper=0xfff9e9,blue=0x9ac4d2;
-        std::string title=s==0?"Der Schlossbrief":s<Scene::boardBoat?"Express durch den Ort":s<Scene::total?"Regatta am See":"Seepost zugestellt!";
-        std::string tip;
-        if(!s)tip=mode?"Steig aus und hol den Brief.":"Über die Brücke zum Schloss.";
-        else if(s==1&&p.z>4)tip="Rechts die Treppe zum Auto hinab.";
-        else if(s<Scene::boardBoat)tip=mode!=1?"Steig in den roten Wagen.":"Fahr durch die Tore   "+number(s-Scene::boardCar-1)+" / "+number(Scene::roadCount);
-        else if(s<Scene::total)tip=mode==1?"Steig am Hafen aus.":!mode?"Geh zum Boot am Steg.":"Passiere die Bojen   "+number(s-Scene::boardBoat-1)+" / "+number(Scene::waterCount);
-        else tip="Bestzeit  "+timer(g.best)+"    N   Neue Runde";
+        bool finished=s==Scene::total;
+        bool cinema=finished&&g.room==Premiere&&g.showTime<10&&!g.aerial&&!paused;
+        int reels=(s>=6)+(s>=15)+(s>=22);
+        if(cinema){
+            rect(0,0,W,48,ink);rect(0,H-80,W,80,ink);
+            label(41,15,15,teal,"SCHLOSS GAIENHOFEN    /    PREMIERE IM ALBRECHT-DÜRER-SAAL");
+            label(W-225,15,15,paper,"LEERTASTE    Weiter");
+            label(42,H-60,26,paper,"Licht an!   Die Premiere läuft.");
+            label(W-337,H-52,16,gold,"3 / 3 Szenen      "+timer(g.clock));
+            return;
+        }
+        std::string title=finished?"Premiere geschafft!":g.cue().title;
+        std::string tip=finished?"Bestzeit  "+timer(g.best)+"    N   Neue Runde":g.cue().instruction;
         if(!g.aerial){
-        panel(28,26,343,111);rect(28,26,5,111,gold);
-        label(49,39,13,teal,"GAIENHOFEN    /    SEEPOST     ·     H   HILFE");
+        panel(28,26,447,111);rect(28,26,5,111,gold);
+        label(49,39,13,teal,"LICHT AN!     /     SCHULFILM     ·     H   HILFE");
         label(48,61,25,paper,title);label(49,100,16,paper,tip);
         if(s<Scene::total){
             panel(28,144,127,33);label(48,151,16,gold,number(int(flat(p,q)))+" m");
@@ -46,9 +52,23 @@ struct Overlay {
         }
         panel(W-204,26,176,83);
         label(W-183,38,25,paper,timer(g.clock));
-        label(W-183,76,15,gold,"TALER    "+number(n)+" / 8");
+        label(W-183,76,15,gold,"SZENEN    "+number(reels)+" / 3");
+        if(!g.room){panel(W-204,115,176,32);label(W-183,122,14,teal,"TALER     "+number(n)+" / 8");}
         float x=28,y=H-220;
         panel(x,y,192,192);
+        if(g.room){
+            auto point=[&](V t){V d=t-Scene::center(g.room);return V{x+96+d.y*8.6f,y+96-d.x*5.98f};};
+            float r0=Scene::halfWidth(g.room)*8.6f,r1=Scene::halfLength(g.room)*5.98f;
+            rect(x+96-r0,y+96-r1,r0*2,r1*2,0x334a59);
+            for(auto& prop:g.map.props)if(fabsf(prop.p.x-Scene::center(g.room).x)<16){
+                V a=point(prop.p);
+                rect(a.x-prop.y*8.6f,a.y-prop.x*5.98f,prop.y*17.2f,prop.x*11.96f,0x768486);
+            }
+            V a=point(g.hero),t=point(q);
+            V h=a+V{sinf(g.cam),-cosf(g.cam)}*12;
+            dot(t.x,t.y,6,gold);line(a.x,a.y,h.x,h.y,3,white);dot(a.x,a.y,4,teal);
+            if(g.room==Gym)dot(x+96,y+26,3,red);
+        }else{
         auto map=[&](V t){return V{x+96+(t.x+7)*.49f,y+100+(t.y+18)*.49f,0};};
         V shore=map({0,49,0});
         rect(x+7,shore.y,178,y+185-shore.y,0x17627b);
@@ -74,6 +94,7 @@ struct Overlay {
         if(s<Scene::total){V t=map(q);dot(t.x,t.y,7,ink);dot(t.x,t.y,5,gold);}
         V a=map(p);a.y=std::min(a.y,y+181);
         V h=a+dir(g.cam)*12;line(a.x,a.y,h.x,h.y,3,paper);dot(a.x,a.y,5,ink);dot(a.x,a.y,3,teal);
+        }
         if(mode){
             panel(W-193,H-111,165,83);
             label(W-174,H-100,13,teal,mode==1?"SPORTWAGEN":"MOTORBOOT");
@@ -85,8 +106,20 @@ struct Overlay {
             hint="E   Boot fahren";
             if(mode)hint=g.onPier(p,4.1f)?"E   Anlegen":"Zum Aussteigen an den Steg";
         }
+        if(g.reach()&&g.cue().action!=Walk){
+            if(g.cue().action==Shoot||g.cue().action==Develop){
+                float l=W/2-174,bottom=H-129;
+                panel(l-12,bottom-41,372,89);
+                label(l+11,bottom-31,16,paper,g.notice<0?"Noch einmal! E im grünen Feld":g.shot>=0?"Der Ball fliegt ...":"E   Drücken, wenn der Punkt grün ist");
+                rect(l,bottom,348,14,0x9a4935);
+                rect(l+110,bottom,128,14,0x159755);
+                dot(l+348*g.meter(),bottom+7,10,g.greenZone()?teal:white);
+            }else hint=g.cue().action==Door?"E   Tür öffnen":g.cue().action==Show?"E   Licht an!":g.cue().action==Filter?"E   Folie wählen":"E   Untersuchen";
+        }
+        if(finished&&g.room==Premiere)hint=flat(g.local(),{8,0})<1.8f?"E   Film wiederholen":"Zum Saalausgang oder N für Neustart";
+        if(finished&&!g.room&&flat(p,Scene::doors[Premiere])<1.84f)hint="E   Zur Premiere";
         if(!hint.empty()){
-            panel(W/2-150,H-130,300,42);label(W/2-133,H-120,17,gold,hint);
+            panel(W/2-169,H-130,338,42);label(W/2-152,H-120,16,gold,hint);
         }
         panel(W/2-286,H-66,572,38);
         label(W/2-271,H-56,14,paper,mode?"WASD   Fahren     LEER   Bremsen     C   Kamera     R   Zurück     P   Pause":"WASD   Laufen     SHIFT   Sprint     LEER   Springen     E   Aktion     P   Pause");
@@ -120,19 +153,20 @@ struct Overlay {
             float x=28,y=H-220;
             panel(x,y-38,192,33);
             std::string district=(World::span(p)&&p.z>4)?"Schlossbrücke":(World::span(p)?"Boulderwand":(p.x<11&&p.x>-11&&p.y< -3&&p.y> -38)?"Campusgebäude":p.x>13&&p.x<34&&fabsf(p.y-6)<6?"Beachvolleyball":p.y>49?"Untersee":p.y< -146?"Hauptstraße":p.y< -47?(p.x>40?"Melanchthonkirche":"Schulhof"):p.x< -6?(p.y>9?"Sportplatz":"Campus"):p.y>29?"Hafen":"Schloss");
-            label(x+11,y-31,14,paper,district);label(x+142,y-31,14,teal,"L / M");
+            label(x+11,y-31,14,paper,g.room?Scene::rooms[g.room]:district);
+            if(!g.room)label(x+142,y-31,14,teal,"L / M");
         }
         if(g.briefing&&!paused){
             rect(0,0,W,H,0x05162a,.6f);
             float l=W/2-320,t=H/2-207;
             panel(l,t,640,414);rect(l,t,640,6,teal);
             label(l+30,t+28,16,teal,"SCHLOSS GAIENHOFEN    /    AUFTRAG 01");
-            label(l+30,t+59,34,gold,"Der Brief mit dem Siegel VI");
-            const char* rows[]={"Alle Boote warten. Im Schloss liegt noch der letzte Brief", "mit dem Startsignal für die Regatta. Bring ihn aufs Wasser!",
-                "1   Lauf über die Brücke zum goldenen Pfeil.",
-                "2   Rechts die Treppe runter. Mit E in den roten Wagen.",
-                "3   Fahr durch acht Tore. Am Hafen mit E aussteigen.",
-                "4   Am Steg mit E ins Boot. Fünf Bojentore bis zum Ziel."};
+            label(l+30,t+59,34,gold,"Licht an! Premiere im AD-Saal");
+            const char* rows[]={"Heute zeigt ihr euren Schulfilm. Doch im Projektor fehlt", "die Rolle! Dreht mit eurer Crew drei neue Szenen.",
+                "1   Turnhalle · Versenke den Basketball mit E.",
+                "2   Schulhaus · Finde die drei Farben für das Seebild.",
+                "3   Schloss · Stelle das historische Foto scharf.",
+                "4   AD-Saal · Lege den Film ein und starte die Show."};
             for(int j=0;j<6;j++)label(l+31,t+122+32*j+(j>=2?17:0),18,paper,rows[j]);
             label(l+31,t+358,17,teal,"H   Weiter     ·     L   Lageplan     ·     I   Intro wiederholen");
         }

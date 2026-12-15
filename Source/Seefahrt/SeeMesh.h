@@ -254,8 +254,9 @@ struct World: Mesh {
         }
     }
     #include "SeeCampus.inl"
+    #include "SeeRooms.inl"
     void build(){
-        v.reserve(2100000);bed(0,200,4400,4400,-.52f,sea);
+        v.reserve(3560000);bed(0,200,4400,4400,-.52f,sea);
         bed(0,-503,1150,1104,0,0x71ac42);
         bed(0,48,1140,3,.021f,0xdac99e);
         box({0,48.95f,-.5f},{1150,.36f,1.06f},stone);
@@ -365,6 +366,7 @@ struct World: Mesh {
                 face({x,y,0},{x+.12f,y,0},{x+.21f,y,h},i%7?0x6a9d48:0xffcf53);
             }
         }
+        interiors();
     }
 };
 }

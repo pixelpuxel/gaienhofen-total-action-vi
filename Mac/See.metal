@@ -63,6 +63,43 @@ fragment half4 campusFrag(Out in [[stage_in]],constant Camera& cam [[buffer(1)]]
     float detail=1-smoothstep(18.f,68.f,len);
     float grain=hash(floor((n.z>.96f?p:plane)*24.f))-.5;
     float height=in.p.z;
+    if(height< -24.f&&cam.eye.z< -20.f){
+        float zone=floor(p.x/60.f+.5f);
+        float3 local=float3(p.x-zone*60.f,p.y,height+36.f);
+        float hall=zone<2.5f||zone>5.5f?1.f:0.f;
+        float width=7.45f+1.05f*hall;
+        float extent=12.41f+1.99f*hall;
+        float border=min(width-abs(p.y),extent-abs(local.x));
+        float corner=1-.19f*exp(-2.31f*abs(border))*exp(-1.3f*abs(local.z));
+        float distanceFromWindow=width+p.y;
+        float sideLight=exp(-.184f*max(0.f,distanceFromWindow));
+        float spacing=abs(fract((local.x+extent-2.f)/3.7f+.5f)-.5f)*3.7f;
+        float dy=abs(p.y)-width*.51f;
+        float pool=exp(-.33f*(spacing*spacing+dy*dy));
+        float3 lamp=float3(1,.919f,.755f);
+        float3 lightColor=float3(.941f,.953f,.993f)+.237f*sideLight*float3(.87f,.95f,1.f)+.116f*pool*lamp;
+        if(zone>5.5f){
+            float leftSpot=local.y-4.34f*sin(t*1.3f-.2f*local.z);
+            float rightSpot=local.y+4.34f*cos(t*1.156f+.22f*local.z);
+            float nearStage=smoothstep(-4.f,10.f,local.x);
+            lightColor=float3(.75f,.761f,1.06f)+pool*lamp*.104f;
+            lightColor+=nearStage*(float3(.28f,.23f,.405f)+
+                float3(.04f,.78f,1.4f)*exp(-leftSpot*leftSpot*.8f)+
+                float3(1.31f,.15f,.45f)*exp(-rightSpot*rightSpot*.8f));
+            if(local.x>11.57f&&abs(local.y)<4.15f&&local.z>1.31f)lightColor=float3(1.15f,1.13f,1.19f);
+            c+=nearStage*.031f*float3(.38f,.48f,1.f);
+        }
+        if(local.z<.07f&&n.z>.96f){
+            float woodgrain=noise(p*float2(2.5f,66.f))-.5f;
+            c*=1+woodgrain*.095f+grain*.035f;
+            float2 d=p-cam.sunCenter.xy;
+            c*=1-.56f*exp(-dot(d,d)*4.3f);
+            float stripe=sin(local.x*2.0944f-local.y*.93f);
+            if(zone<5.5f)c+=max(0.f,stripe)*sideLight*float3(.12f,.09f,.048f);
+        }
+        c=film(c*lightColor*corner+grain*.014f);
+        return half4(half3(c),1);
+    }
     if(height<-.51f&&p.y>49.f){
         float wave=noise(p*float2(.45,2.1)+float2(.2*t,.41*t));
         float fine=noise(p*float2(1.7,6.8)+float2(.3*t,-.55*t));

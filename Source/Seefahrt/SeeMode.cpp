@@ -123,11 +123,13 @@ void ASeePlayer::TestTick(){
         for(int32 I=0;I<16&&Game.stage==Previous;I++) Game.tick(1.f/60,RouteTest.next(Game));
         if(Previous!=Game.stage){
             UE_LOG(LogTemp,Display,TEXT("Seefahrt: stage %d time %.2f"),Game.stage,Game.clock);
-            if(Game.stage==2){Game.cam-=.7f;Game.camera();Shot=TEXT("Wagen");}
-            if(Game.stage==12)Shot=TEXT("Boot");
+            if(Game.stage==4)Shot=TEXT("Turnhalle");
+            if(Game.stage==12)Shot=TEXT("Atelier");
+            if(Game.stage==20)Shot=TEXT("Schloss");
+            if(Game.stage==27)Shot=TEXT("Saal");
         }
         if(Game.stage==see::Scene::total){
-            Shot=TEXT("Ziel");
+            Game.showTime=6.17f;Game.camera();Shot=TEXT("Ziel");
             UE_LOG(LogTemp,Display,TEXT("Seefahrt: PASS %.2f"),Game.best);
             TestEnd=TestFrame+24;
         }else if(RouteTest.steps>=15000){

@@ -6,7 +6,7 @@ struct Keys {
     float look=0,tilt=0;
 };
 struct Vehicle {V p;float yaw=0,speed=0;};
-struct Scene : Seepost {
+struct Scene : LichtAn {
     World map;
     Mesh actors;
     V hero,eye,aim;
@@ -30,7 +30,7 @@ struct Scene : Seepost {
     }
     void reset(){
         introTime=6;briefing=false;aerial=false;photo=0;stage=0;clock=0;notice=0;mode=0;gait=walk=steer=wheelSpin=0;braking=false;velocity=0;heading=cam=0.f;pitch=.009f;orbit=0;
-        hero={9,-6,5.49f};car={{47,30,.09f},.082f,0};boat={{77,66,-.42f},pi*.58f,0};camera();
+        shot=-1;showTime=0;arrive(Lunch,{-10,0},0);car={{47,30,.09f},.082f,0};boat={{77,66,-.42f},pi*.58f,0};camera();
     }
     V pos()const{return mode==1?car.p:(mode==2?boat.p:hero);}
     bool onPier(V p,float r=0)const{
@@ -38,13 +38,14 @@ struct Scene : Seepost {
         return false;
     }
     bool clear(V p,int kind)const{
+        if(room&&!kind)return interiorFree(p,.31f);
         if(kind==2){
-            if(p.y<51||p.y>223||fabsf(p.x)>204||onPier(p,1.3f))return false;
+            if(p.y<51||p.y>102||p.x< -105||p.x>109||onPier(p,1.3f))return false;
             for(float x:{81.f,104.f})if(p.x>x&&p.x<x+10&&p.y<75&&p.y>54)return false;
             return true;
         }
         float r=kind?1.52f:.39f;
-        if(fabsf(p.x)>162||p.y< -197||(p.y>48.6f-r&&(kind||!onPier(p,-.12f))))return false;
+        if(p.x< -122||p.x>107||p.y< -140||(kind&&(p.y<1||p.x< -114||p.x>98))||(p.y>48.6f-r&&(kind||!onPier(p,-.12f))))return false;
         for(auto& b:map.walls)if(b.hits(p,r))return false;
         float previous=kind?car.p.z:hero.z;
         float g=World::levelAt(p,previous);
@@ -54,20 +55,15 @@ struct Scene : Seepost {
         if(!kind&&flat(p,car.p)<1.13f)return false;
         return true;
     }
-    V goal()const{
-        if(stage>=total)return {};
-        if(stage==boardCar||(stage>boardCar&&stage<boardBoat&&mode!=1))return car.p;
-        if(stage==boardBoat||(stage>boardBoat&&mode!=2))return boat.p;
-        if(stage==0&&mode!=0)return route[0];
-        return route[stage];
-    }
     int near()const{
+        if(room)return 0;
         if(mode)return mode;
         if(flat(hero,car.p)<4.4f)return 1;
         if(flat(hero,boat.p)<6.2f)return 2;
         return 0;
     }
     void use(){
+        if(interact())return;
         int k=near();
         if(!mode&&k){mode=k;cam=heading=k==1?car.yaw:boat.yaw;pitch=.28f;orbit=0;chime++;}
         else if(mode){
@@ -99,6 +95,7 @@ struct Scene : Seepost {
             eye=aim+(dir(airYaw)*offset.x+up.cross(dir(airYaw))*offset.y+up*offset.z)*airScale;
             return;
         }
+        if(room){indoorView();return;}
         V p=pos();aim=p+up*(mode==0?1.43f:1.31f);
         float dist=(mode==0?6.7f:mode==1?7.1f:8.6f)*zoom;
         V back=dir(cam)*(-cosf(pitch))+up*sinf(pitch);
@@ -115,7 +112,7 @@ struct Scene : Seepost {
     }
     void tick(float dt,Keys k){
         dt=clamp(dt,.00001f,.066f);
-        time+=dt;notice-=dt;orbit-=dt;
+        time+=dt;if(notice>0)notice=std::max(0.f,notice-dt);orbit-=dt;
         if(k.restart){reset();return;}
         if(k.intro){startIntro();return;}
         if(opening()){
@@ -131,11 +128,17 @@ struct Scene : Seepost {
         if(k.photo){photo=aerial?(photo+1)%8:1;aerial=true;airYaw=photo?0:2.39f;airScale=1;}
         if(aerial){airScale=clamp(airScale+(float(k.s)-float(k.w))*dt*.5f+k.tilt,.42f,1.52f);airYaw+=k.look+(float(k.d)-float(k.a))*dt*.62f;camera();return;}
         if(k.view)zoom=zoom<1.1f?1.55f:1;
-        if(k.use)use();
+        if(k.use){use();camera();return;}
+        if(room&&stage==total&&showTime<10){
+            showTime=k.space?10.f:showTime+dt;camera();return;
+        }
         if(k.reset){
             if(mode==1){car={{47,30,.09f},.082f,0};cam=car.yaw;}
             else if(mode==2){boat={{77,66,-.42f},pi*.58f,0};cam=boat.yaw;}
-            else {hero={9,-6,5.49f};velocity=0;cam=0.f;}
+            else if(room)arrive(room,{-halfLength(room)+3.36f,0},0);
+            else if(stage==18||stage==19||stage==23||stage==24)arrive(Yard,{9,-6,5.4f},0);
+            else arrive(Yard,{-5.5f,7.5f},pi);
+            camera();return;
         }
         if(k.look!=0||k.tilt!=0)orbit=1.6f;
         cam+=k.look;pitch=clamp(pitch+k.tilt,-.08f,1.18f);
@@ -152,7 +155,7 @@ struct Scene : Seepost {
                 if(clear(hero+V{q.x,0,0},0))hero.x+=q.x;
                 if(clear(hero+V{0,q.y,0},0))hero.y+=q.y;
             }else if(gait<.01f)walk=0;
-            float ground=World::levelAt(hero,hero.z)+.09f;
+            float ground=(room?center(room).z:World::levelAt(hero,hero.z))+.09f;
             if(k.space&&hero.z<=ground+.005f)velocity=5.1f;
             velocity-=dt*12.7f;hero.z=std::max(ground,hero.z+velocity*dt);
             if(hero.z<=ground+.001f)velocity=0;
@@ -174,14 +177,7 @@ struct Scene : Seepost {
                 else {v.speed*=-.17f;break;}
             }
         }
-        if(stage>0&&stage<total)clock+=dt;
-        if(stage<total){
-            int required=stage==0?0:stage<boardBoat?1:2;
-            if(mode==required&&(stage!=0||hero.z>5)&&(stage==boardCar||stage==boardBoat||flat(pos(),route[stage])<(mode==0?2.6f:mode==1?7.f:9.f))){
-                stage++;chime++;notice=1.4f;
-                if(stage==total&&(best<=0||clock<best))best=clock;
-            }
-        }
+        plot(dt);
         for(int i=0;i<8;i++)if(!(stamps&(1<<i))&&fabsf(pos().z-World::levelAt(coins[i],6))<2.5f&&flat(pos(),coins[i])<2.1f){stamps|=1<<i;chime++;notice=1.4f;}
         camera();
     }
@@ -208,11 +204,13 @@ struct Scene : Seepost {
     #include "SeeModels.inl"
     #include "SeeMarina.inl"
     #include "SeeRunner.inl"
+    #include "SeeStory.inl"
     void draw(){
         Mesh& m=actors;m.v.clear();
+        storyArt();if(room&&!aerial&&!opening())return;
         motor(car.p,car.yaw,0xf54222,mode==1);
         vessel(boat.p+up*(.036f*sinf(time*3)),boat.yaw,false,gold);
-        if(!mode)runner(hero,heading,walk,0xffa720);
+        if(!mode&&!room)runner(hero,heading,walk,0xffa720);
         for(int i=0;i<9;i++){
             float a=i*5+time*.033f;
             vessel({-152+36.f*i,153+32*sinf(a),-.4f+cosf(a*62)*.07f},a,true,i%2?0xf9bc50:0x42c8bb);
@@ -230,33 +228,6 @@ struct Scene : Seepost {
             m.at(coins[i]+up*(1.38f+.19f*sinf(time*3+i)),time*1.8f+i);
             m.bar({-.062f,0,0},{.062f,0,0},.46f,gold,12);
             for(float s:{-1.f,1.f})m.box({s*.075f,0,0},{.03f,.21f,.54f},white);
-        }
-        if(stage<total){
-            V q=goal();m.at(q);
-            if(stage>boardCar&&stage<boardBoat&&mode==1){
-                V along=q-route[stage-1];
-                V side=up.cross(along.unit());
-                for(float s:{-1.f,1.f}){
-                    V post=side*(s*5.1f);
-                    m.bar(post,post+up*4.85f,.125f,teal);
-                    for(int i=0;i<5;i++)m.bar(post+up*(.7f*i),post+up*(.7f*i+.28f),.14f,ink);
-                    m.face(post+up*4.85f,post+up*3.4f,post+up*4.8f-side*(s*1.65f),gold,1);
-                }
-            }
-            if(stage>boardBoat&&mode==2){
-                for(float s:{-1.f,1.f}){
-                    V p=up.cross((q-route[stage-1]).unit())*(s*6.8f)-up*.47f;
-                    m.tube(p,p+up*1.66f,.84f,.27f,0xff6532,12);
-                    m.bar(p+up*.76f,p+up*1.05f,.64f,white,12);
-                }
-            }
-            float radius=stage>boardBoat?7:stage>boardCar&&stage<boardBoat&&mode==1?5:1.95f;
-            Color c=stage==0||stage==boardCar||stage==boardBoat?gold:teal;
-            m.ring({0,0,.127f},radius,radius,.21f,c);
-            m.ring({0,0,.128f},radius-.34f,radius-.34f,.064f,c);
-            float z=(stage==0?4.6f:3.45f)+.24f*sinf(time*3);
-            m.tube(up*(z+1.32f),up*z,.81f,0,c,4);
-            m.tube(up*(z+1.32f),up*(z+1.82f),.81f,0,white,4);
         }
         for(int i=0;i<12;i++){
             float a=time*.18f+i*3.79f;

@@ -64,22 +64,22 @@
     }
     scene.introTime=6;
     TestRoute route;
+    int frame=0,previous=-1;
     for(int i=0;i<15000&&scene.stage<Scene::total;i++){
         scene.tick(1.f/60,route.next(scene));
-        if(i%2==0&&(i<243||(scene.stage==2&&scene.clock<8.5f)||(scene.stage==3&&scene.clock<12)||
-                   (scene.stage==10&&!scene.mode&&flat(scene.hero,scene.boat.p)<12)||
-                   (scene.stage==11&&flat(scene.boat.p,scene.route[10])<22)||
-                   (scene.stage==15&&flat(scene.pos(),scene.goal())<32))){
-            float original=scene.cam;
-            if(scene.stage==2)scene.cam-=.94f*clamp((8.5f-scene.clock)*.32f,0,1);
+        int s=scene.stage;
+        if(s!=previous){frame=0;previous=s;}
+        // Keep the walk across the bridge, the rest of the film takes place inside.
+        if(frame%2==0&&((s<=1)||(s==5)||(s==10)||(s==11&&frame<106)||
+                        (s==13||s==14)||(s==18&&frame<210)||(s==20)||(s==21)||
+                        (s==27)||(s==28))){
             [self saveShot:nil];
-            scene.cam=original;
         }
+        frame++;
     }
     if(scene.stage!=Scene::total)exit(4);
-    for(int i=0;i<60;i++){
-        [self saveShot:nil];
-        Keys k;k.space=true;k.look=-.019f;scene.tick(1.f/30.f,k);
+    for(int i=0;i<299;i++){
+        [self saveShot:nil];scene.tick(1.f/30.f,{});
     }
 }
 -(void)series{
@@ -94,21 +94,19 @@
     g.photo=4;[self saveShot:@"Herbst"];
     g.aerial=false;g.photo=0;
     [self saveShot:@"Spielstart"];
-    g.hero={12,-6,5.49f};g.cam=g.heading=.11f;g.pitch=-.024f;
-    [self saveShot:@"Auf-der-Bruecke"];
-    g.stage=1;g.clock=2.2f;g.hero={47,14,5.49f};g.cam=g.heading=1.46f;g.pitch=.4f;
-    [self saveShot:@"Zum-Wagen"];
-    g.stage=2;g.clock=9.6f;g.mode=1;g.car={{60,34,.09f},0,12.4f};g.cam=.07f;g.pitch=.19f;
-    [self saveShot:@"Uferfahrt"];
-    g.cam=-.87f;g.pitch=.121f;g.zoom=.829f;[self saveShot:@"Sportwagen"];
-    g.cam=2.41f;[self saveShot:@"Front"];g.zoom=1;
-    g.mode=0;g.stage=10;g.car.p={80,35,.09f};g.clock=71.4f;g.hero={81,62,.09f};g.cam=g.heading=2.06f;g.pitch=.32f;
-    [self saveShot:@"Am-Steg"];
-    g.mode=2;g.stage=15;g.clock=102.5f;g.boat={{-2,72,-.42f},.07f,16.3f};g.cam=-.27f;g.pitch=.21f;
-    [self saveShot:@"Regatta"];
-    g.stage=14;g.clock=94.4f;g.boat={{-82,83,-.42f},-.246f,18.3f};g.cam=-.47f;g.pitch=.19f;
-    [self saveShot:@"Vom-See"];
+    g.arrive(Lunch,{-4.8f,-.2f},.39f);g.pitch=.16f;[self saveShot:@"Mensa"];
+    g.arrive(Gym,{1,0},0);g.stage=5;g.clock=16;[self saveShot:@"Turnhalle"];
+    g.arrive(Gym,{6.34f,0},.072f);g.pitch=.036f;[self saveShot:@"Freiwurf"];
+    g.arrive(Forum,{-5.58f,0},0);g.stage=10;g.clock=36;[self saveShot:@"Forum"];
+    g.arrive(Studio,{-.9f,0},.084f);g.stage=12;g.clock=42;[self saveShot:@"Atelier"];
+    g.arrive(Yard,{13,-6,5.4f},0);g.stage=18;g.clock=54;g.pitch=.024f;[self saveShot:@"Auf-der-Bruecke"];
+    g.arrive(Castle,{-4.88f,0},.12f);g.stage=20;g.clock=59;[self saveShot:@"Schlosszimmer"];
+    g.arrive(Castle,{4.48f,0},.061f);g.stage=21;g.clock=61;[self saveShot:@"Zeitreise"];
+    g.arrive(Premiere,{-7.2f,0},0);g.stage=27;g.clock=84;[self saveShot:@"AD-Saal"];
+    g.stage=Scene::total;g.clock=88.5f;g.showTime=6.17f;[self saveShot:@"Premiere"];
+    g.showTime=9.18f;[self saveShot:@"Leinwand"];
 }
+
 @end
 int main(int argc,char** argv){
     @autoreleasepool{

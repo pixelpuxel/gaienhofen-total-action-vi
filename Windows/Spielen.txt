@@ -1,22 +1,22 @@
-GAIENHOFEN TOTAL ACTION VI
-Windows 10 / 11 (x64) mit DirectX 11
+GAIENHOFEN TOTAL ACTION VI   |   LICHT AN!
 
-Entpacke die ZIP-Datei und starte Gaienhofen Total Action VI.exe.
-Alle Spieldaten sind enthalten. Du brauchst keinen Launcher.
+Windows 10 oder 11 (x64) mit DirectX 11
+Entpacke das ZIP und starte Gaienhofen Total Action VI.exe.
 
-H zeigt den Auftrag. Lauf mit W und Umschalt zum Schloss.
-Nimm rechts die Treppe. Mit E steigst du in den roten Wagen.
-Fahre durch acht Tore. Am Hafen mit E aussteigen und am Steg
-mit E ins Boot wechseln. Noch fünf Bojentore bis zum Ziel!
+Der Projektor im AD-Saal ist leer. Dreh drei Szenen für die Schulpremiere!
+Lauf mit W zum goldenen Kreis und drücke E, wenn er türkis wird.
+In der Turnhalle und im Schloss wartest du mit E auf das grüne Feld.
+Im Atelier findest du die drei Farben für das Seebild.
+Zurück im AD-Saal legst du den Film ein und startest die Premiere.
 
-WASD    Bewegen und fahren       Leertaste    Springen oder bremsen
+WASD    Laufen und fahren        Leertaste    Springen oder bremsen
 Maus    Ziehen zum Umschauen     Pfeiltasten  Umschauen
+E       Aktion oder Fahrzeug     H            Auftrag ansehen
 L       Lageplan                 M            Luftbild oder zurück
 F       Fotoansichten            C            Kameraabstand
-P       Pause                    H            Auftrag
+P       Pause                    F11          Vollbild
 R       Zurücksetzen             N            Neue Runde
 I       Intro nochmal            Esc          Beenden
-F11     Vollbild umschalten
 
-Bestzeit und Taler bleiben auf deinem PC gespeichert.
+Nach der Premiere kannst du den Campus und das Ufer frei erkunden.
 https://github.com/pixelpuxel/gaienhofen-total-action-vi

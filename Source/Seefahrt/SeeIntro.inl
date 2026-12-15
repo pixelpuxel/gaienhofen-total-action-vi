@@ -71,8 +71,8 @@ void intro(const Scene& g,float W,float H){
     }
     if(t>2.65f){
         float shift=240.f*(1-ease((t-2.65f)/.48f));
-        label(base+78-shift,oy+551,17,mint,"AUFTRAG  01    /    SEEPOST");
-        label(base+78-shift,oy+582,23,snow,"Der letzte Brief muss zur Regatta.");
+        label(base+78-shift,oy+551,17,mint,"PREMIERE    /    AD-SAAL");
+        label(base+78-shift,oy+582,23,snow,"Licht an! Dein Film, eure Bühne.");
         rect(base+79,oy+638,425,4,0x34506b);
         rect(base+79,oy+638,425*ease((t-2.65f)/2.65f),4,sun);
     }

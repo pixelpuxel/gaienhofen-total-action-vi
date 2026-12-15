@@ -2,7 +2,7 @@
 #include <cassert>
 using namespace see;
 int main(){
-    Scene g;g.init();
+    Scene g;g.init();g.arrive(Yard,{9,-6,5.4f},0);
     auto walk=[&](V target){
         for(int i=0;i<960&&flat(g.hero,target)>.09;i++){
             V d=target-g.hero;

@@ -10,8 +10,8 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleIconFile</key><string>Seefahrt.icns</string>
 <key>CFBundleName</key><string>Gaienhofen Total Action VI</string>
 <key>CFBundleIdentifier</key><string>info.schreiber.gaienhofen-total-action</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
 <key>CFBundleExecutable</key><string>Seefahrt</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>NSHighResolutionCapable</key><true/>

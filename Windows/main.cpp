@@ -265,8 +265,8 @@ static void profile(Scene& game,bool save){
     const wchar_t* path=L"Software\\Gaienhofen Total Action VI";
     struct Stats{float best;int coins;} stats={game.best,game.stamps};
     DWORD size=sizeof stats;
-    if(save)RegSetKeyValueW(HKEY_CURRENT_USER,path,L"Spielstand",REG_BINARY,&stats,size);
-    else if(RegGetValueW(HKEY_CURRENT_USER,path,L"Spielstand",RRF_RT_REG_BINARY,nullptr,&stats,&size)==ERROR_SUCCESS&&size==sizeof stats){
+    if(save)RegSetKeyValueW(HKEY_CURRENT_USER,path,L"LichtAn",REG_BINARY,&stats,size);
+    else if(RegGetValueW(HKEY_CURRENT_USER,path,L"LichtAn",RRF_RT_REG_BINARY,nullptr,&stats,&size)==ERROR_SUCCESS&&size==sizeof stats){
         game.best=stats.best>=0&&stats.best<86400?stats.best:0;game.stamps=stats.coins&255;
     }
 }
@@ -282,12 +282,15 @@ static void testRun(Scene& game,Display& view){
     for(int i=0;i<15000&&game.stage<Scene::total;i++){
         int stage=game.stage;game.tick(1.f/60,route.next(game));
         if(stage!=game.stage){
-            if(game.stage==2){float a=game.cam;game.cam-=.78f;game.zoom=.89f;shot("Wagen.bmp");game.cam=a;game.zoom=1;}
-            if(game.stage==12)shot("Boot.bmp");
+            if(game.stage==4)shot("Turnhalle.bmp");
+            if(game.stage==10)shot("Forum.bmp");
+            if(game.stage==12)shot("Atelier.bmp");
+            if(game.stage==20)shot("Schloss.bmp");
+            if(game.stage==27)shot("Saal.bmp");
         }
     }
     if(game.stage!=Scene::total||game.best<=0)throw std::runtime_error("Ziel verfehlt");
-    shot("Ziel.bmp");log<<"PASS "<<game.best<<std::endl;
+    game.showTime=6.17f;shot("Ziel.bmp");log<<"PASS "<<game.best<<std::endl;
 }
 int WINAPI WinMain(HINSTANCE instance,HINSTANCE,LPSTR cmd,int){
     bool test=strstr(cmd,"--test")!=nullptr;
