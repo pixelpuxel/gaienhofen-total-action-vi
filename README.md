@@ -10,32 +10,34 @@ ZIP entpacken, **Gaienhofen Total Action VI.exe** öffnen und mit **W** loslaufe
 
 [Spielszenen ansehen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Gameplay.mp4) · [Mac mit M-Chip](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) · [Installation per KI](#installation-per-ki) · [Unreal-Projekt](#unreal-engine)
 
-![Das rote Coupé im Spiel](docs/images/Sportwagen.jpg)
+## Licht an! Premiere im AD-Saal
 
-## Der letzte Brief
+![Die Bühne des Albrecht-Dürer-Saals bei der Schulpremiere](docs/images/Premiere.jpg)
 
-Auf dem Bodensee dümpeln die Boote an der Startlinie. Die Regatta sollte längst laufen. Dann entdeckst du am Schloss einen Umschlag mit einem goldenen Siegel. **VI.** Darin steckt das fehlende Startsignal.
+Noch stehen Teller auf den Mensatischen. Heute Abend soll hier der erste Film eurer Klasse laufen. Du öffnest den Projektor. **Die Filmrolle ist leer.** Bis zur Premiere habt ihr noch einen Nachmittag. Drei Szenen fehlen, und die halbe Schule hat schon Karten.
 
-Du stehst auf der anderen Seite der Schlossbrücke. Unten wartet der rote Flitzer, am Steg ein gelbes Motorboot. Sobald du den Brief einsammelst, läuft die Uhr.
+**So fängst du an** · Lauf im Albrecht-Dürer-Saal mit **W** auf den goldenen Kreis zu. Wird er türkis, drücke **E**. Hinter dem Projektor liegt die Filmklappe. Hol sie und dreh dich mit den Pfeiltasten zum Ausgang. Der kleine Pfeil unter dem Auftrag weist dir den Weg. Mit **H** kannst du jederzeit die Geschichte nachlesen.
 
-| Über die Schlossbrücke | Am Schlossportal |
+| Vor dem Umbau | Der große Abend |
 | --- | --- |
-| ![Der erste Blick von der Terrasse](docs/images/original/Start.jpg) | ![Schlossportal](docs/images/original/Portal.jpg) |
-| ![Die Brücke und die Boulderwand](docs/images/original/Schlossbruecke.jpg) | ![Die Terrasse](docs/images/original/Terrasse.jpg) |
+| ![Mittags im AD-Saal](docs/images/Mensa.jpg) | ![Publikum im AD-Saal](docs/images/AD-Saal.jpg) |
 
-## Auftrag 01 · Seepost
+### Drei Szenen bis zum Abspann
 
-1. **Lauf los.** Halte **W**, sprinte mit **Umschalt** und folge dem goldenen Pfeil über die Brücke. Am Schloss nimmst du rechts die Treppe nach unten.
-2. **Steig ein.** Drücke **E** neben dem roten Wagen. Fahr durch alle **acht Tore**. Vor engen Kurven kurz die **Leertaste** antippen.
-3. **Wechsle aufs Wasser.** Steig am Hafen mit **E** aus und lauf auf dem Steg zum gelben Boot. Drücke wieder **E**. Hinter dem **fünften Bojentor** stoppt die Uhr.
+1. **Turnhalle** · Hol dir den Basketball. Stell dich in den Wurfkreis und drücke **E**, wenn der Punkt im grünen Feld ist. Daneben? Versuch es noch einmal.
+2. **Schulhaus** · Geh die Treppe zur Terrasse hoch. Im Forum liegt der Farbschlüssel. Finde im Kunstraum die passenden Folien für See, Sonne und Ufer.
+3. **Schloss** · Überquere die Schlossbrücke, untersuche das Album und stelle das alte Bild scharf. Auch hier zählt dein Timing.
 
-| Am Ufer | Die letzten Bojen |
+Dann zurück über die Brücke und die Treppe runter. Im AD-Saal ist alles umgebaut. Leg den Film ein und gib an der Bühne mit **E** das Startsignal. Der Vorführraum füllt sich mit Licht und auf der Leinwand laufen eure Szenen.
+
+| Den Wurf treffen | Die Farben finden |
 | --- | --- |
-| ![Der rote Wagen am See](docs/images/Uferfahrt.jpg) | ![Im Motorboot auf dem See](docs/images/Regatta.jpg) |
+| ![Wurfkreis und Korb](docs/images/Freiwurf.jpg) | ![Staffeleien im Kunstraum](docs/images/Atelier.jpg) |
+| ![Im Schulforum](docs/images/Forum.jpg) | ![Vorzimmer im Schloss](docs/images/Schlosszimmer.jpg) |
 
-**Schaffst du es in unter zwei Minuten?** Die Windows-Testfahrt schafft 1:45,0. Gib nach der Runde die Tastatur weiter. Mit **N** startet die Revanche.
+**Wie schnell schafft ihr die Premiere?** Die Uhr startet beim ersten Blick in den Projektor. Tauscht die Tastatur und drückt **N** für die Revanche.
 
-Lieber auf Schatzsuche? Lass den Brief erst mal liegen. Auf dem Campus warten **acht goldene Taler**. Tipp für die Suche an der Brücke – du kannst oben drüber und unten durch.
+Nach dem Film kannst du über den Ausgang wieder auf den Campus. Finde acht Taler, probiere das rote Coupé aus oder nimm das Boot am Steg. Der Spielbereich bleibt auf dem Schulgelände und im nahen Uferwasser. Für die Geschichte brauchst du kein Fahrzeug.
 
 ## Spielen auf Windows
 
@@ -47,10 +49,11 @@ Die EXE ist ein eigenständiges Direct3D-Spiel. Sie braucht keine Installation m
 
 ### Echte Bilder aus der Windows-Version
 
-| Der Auftrag | Der Wagen |
+| Mittag im AD-Saal | In der Turnhalle |
 | --- | --- |
-| ![Windows-Start auf der Terrasse](docs/images/windows/Start.jpg) | ![Einsteigen beim Schloss](docs/images/windows/Wagen.jpg) |
-| ![Boot auf dem See](docs/images/windows/Boot.jpg) | ![Seepost zugestellt](docs/images/windows/Ziel.jpg) |
+| ![Start der Windows-Version](docs/images/windows/Start.jpg) | ![In der Turnhalle](docs/images/windows/Turnhalle.jpg) |
+| ![Im Forum](docs/images/windows/Forum.jpg) | ![Im Kunstraum](docs/images/windows/Atelier.jpg) |
+| ![Im Schloss](docs/images/windows/Schloss.jpg) | ![Die Premiere läuft](docs/images/windows/Ziel.jpg) |
 
 ## Spielen auf dem Mac
 
@@ -85,8 +88,8 @@ Starte sonst das Spiel und zeig mir die Steuerung für die erste Mission.
 | --- | --- |
 | **W A S D** | Laufen, lenken, Gas geben und rückwärts fahren |
 | **Umschalt** | Sprinten |
-| **Leertaste** | Intro überspringen, springen oder bremsen |
-| **E** | Einsteigen oder aussteigen. Mit dem Boot zuerst an einen Steg fahren |
+| **Leertaste** | Intro oder Film überspringen, springen oder bremsen |
+| **E** | Untersuchen, Türen öffnen, werfen, fokussieren oder das Fahrzeug wechseln |
 | **Pfeiltasten** | Umschauen. Unter Windows und macOS geht auch Ziehen mit der Maus, in Unreal genügt eine Mausbewegung |
 | **C** | Kameraabstand wechseln |
 | **H** / **P** | Auftrag lesen / Pause |
@@ -101,7 +104,7 @@ Windows und Mac speichern Bestzeit und Taler lokal. In Unreal gelten sie für di
 
 ## Rundgang am See
 
-Die ersten Aufnahmen der Mac-Version zeigen die Wege und die beiden Ebenen am Schloss.
+Die ersten Aufnahmen der Mac-Version zeigen die Wege und die beiden Ebenen am Schloss. Sie stammen aus einer früheren Version mit einer anderen Mission.
 
 | Campus | Sportplatz |
 | --- | --- |
@@ -113,16 +116,16 @@ Die ersten Aufnahmen der Mac-Version zeigen die Wege und die beiden Ebenen am Sc
 
 | Von der Terrasse | Vom Sportplatz |
 | --- | --- |
-| ![Spielstart](docs/images/Spielstart.jpg) | ![Brücke und Schloss](docs/images/Brueckenblick.jpg) |
+| ![Schlossbrücke](docs/images/Auf-der-Bruecke.jpg) | ![Brücke und Schloss](docs/images/Brueckenblick.jpg) |
 | ![Schloss mit Herbstlaub](docs/images/Herbst.jpg) | ![Sportanlage und Ufer](docs/images/Spielfeld.jpg) |
-| ![Weg zum Auto](docs/images/Zum-Wagen.jpg) | ![Auf der Brücke](docs/images/Auf-der-Bruecke.jpg) |
-| ![Am Steg](docs/images/Am-Steg.jpg) | ![Vom See aus gesehen](docs/images/Vom-See.jpg) |
+| ![Die Bühne](docs/images/Leinwand.jpg) | ![Im Schloss](docs/images/Zeitreise.jpg) |
+
 
 ## Selbst bauen
 
 Entpacke den Quellcode aus dem [Release](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest) oder klone das Projekt. Die beiden eigenständigen Spiele verwenden denselben C++-Code für die Karte, die Figuren, die Fahrzeuge und die Mission.
 
-- **Windows x64** · Installiere Visual Studio 2022 oder die Build Tools mit „Desktopentwicklung mit C++“ und dem Windows SDK. Starte `Windows\build.cmd`. Die EXE liegt danach in `Windows\Build`. Mit `Windows\build.cmd test` laufen auch die Streckentests und eine Direct3D-Testfahrt mit fünf Bildschirmaufnahmen. [Windows-Testläufe auf GitHub](https://github.com/pixelpuxel/gaienhofen-total-action-vi/actions/workflows/windows.yml)
+- **Windows x64** · Installiere Visual Studio 2022 oder die Build Tools mit „Desktopentwicklung mit C++“ und dem Windows SDK. Starte `Windows\build.cmd`. Die EXE liegt danach in `Windows\Build`. Mit `Windows\build.cmd test` laufen auch die Streckentests und eine Direct3D-Testfahrt mit Bildschirmaufnahmen der Innenräume. [Windows-Testläufe auf GitHub](https://github.com/pixelpuxel/gaienhofen-total-action-vi/actions/workflows/windows.yml)
 - **Apple Silicon** · Führe mit Xcode und den Metal-Werkzeugen `./Mac/build.sh` im Projektordner aus. Die App liegt danach direkt neben dem Projekt.
 
 ## Unreal Engine
@@ -135,15 +138,16 @@ Das separate [Unreal-Projekt](Seefahrt.uproject) nutzt Unreal Engine 5.9. Der er
 
 Für die Bearbeitung öffnest du nach dem ersten Aufbau die Projektdatei und drückst **Play**. Erst beim Start entstehen die Gebäude, Wege, Bäume und Fahrzeuge in der Entry-Map. Die Windows-Galerie stammt aus der Direct3D-Fassung. Die anderen Bilder und Filme zeigen die Metal-Fassung. Licht, Wasser und Farben können sich unterscheiden.
 
-### Einen eigenen Kurs bauen
+### Eine eigene Mission bauen
 
-- [SeeMissions.h](Source/Seefahrt/SeeMissions.h) enthält die Strecke in Metern. Für einen ersten Versuch ändere die Position eines Bojentors. Startpunkt, Fahrzeugwechsel und Ziel müssen erreichbar bleiben.
-- Für einen weiteren Kurs kannst du `Seepost` als Vorlage für eine neue Route nehmen und sie in [SeeGame.h](Source/Seefahrt/SeeGame.h) als Basis von `Scene` auswählen. Passe die Hinweise in [SeeHud.h](Source/Seefahrt/SeeHud.h) und die Testfahrt in [SeeFlightTest.h](Source/Seefahrt/SeeFlightTest.h) an. Bisher ist ein Auftrag spielbar.
+- [SeeMissions.h](Source/Seefahrt/SeeMissions.h) ordnet die 29 Schritte der Premiere. Jeder Eintrag enthält Raum, Ziel in Metern, Aktion, Titel und Spielhinweis. Eine Tür kann den nächsten Raum angeben.
+- [SeeRooms.inl](Source/Seefahrt/SeeRooms.inl) gestaltet die Räume mit ihren Möbeln. [SeeStory.inl](Source/Seefahrt/SeeStory.inl) steuert Interaktionen und Film. Die Türen wechseln direkt zwischen den Spielbereichen. Es gibt bisher eine Story.
+- Beim Einfügen neuer Schritte auch die Szenenzähler in [SeeHud.h](Source/Seefahrt/SeeHud.h), die Aufnahmen und die [Teststrecke](Source/Seefahrt/SeeFlightTest.h) prüfen.
 - [SeeCampus.inl](Source/Seefahrt/SeeCampus.inl) beschreibt die Geländeebenen, [SeeTrees.inl](Source/Seefahrt/SeeTrees.inl) die Bäume und [SeeMode.cpp](Source/Seefahrt/SeeMode.cpp) die Anbindung an Unreal.
-- `./Tests/check.sh` prüft Intro, Steuerung, Brückenhöhe und eine komplette Fahrt mit simulierten Tasteneingaben. Nach dem Bau der Mac-App erzeugt `./Mac/capture.sh` neue Aufnahmen im Ordner `Ansichten`.
+- `./Tests/check.sh` prüft Intro, Steuerung, Brückenhöhe und die komplette Premiere mit simulierten Tasteneingaben. Nach dem Bau der Mac-App erzeugt `./Mac/capture.sh` neue Aufnahmen im Ordner `Ansichten`.
 
 ## Vorbilder
 
 Für dieses unabhängige Spiel wurden die Außenansichten nach dem [Schulcampus](https://schloss-gaienhofen.de/schulcampus/), dem [Campuspfad](https://schloss-gaienhofen.de/campuspfad/), der [Sportanlage](https://schloss-gaienhofen.de/sportplatz-sanierung/) und dem [Marstall](https://schloss-gaienhofen.de/sanierung-des-marstallgebaeudes/) selbst modelliert. Die [Terrasse](https://schloss-gaienhofen.de/wp-content/uploads/2021/09/Einweih13-scaled.jpg) und die [Gegenansicht der Brücke](https://schloss-gaienhofen.de/wp-content/uploads/2026/09/Jubilaeum80-2026-09-18.jpg) halfen bei der Anordnung der Ebenen.
 
-Wege, Höhen, Entfernungen und Ufer sind für das Spiel angepasst. Die Gebäude sind nur von außen zu erkunden. Figuren und Geschichte sind erfunden. Das Spiel ist ein unabhängiges Freizeitprojekt ohne Verbindung zur Schule oder zu Rockstar Games.
+Wege, Höhen, Entfernungen und Ufer sind für das Spiel angepasst. Für den AD-Saal standen [die Mensa und die Bühne](https://schloss-gaienhofen.de/kunst-und-kueche/) Pate. Die [Aufnahmen vom Schulleben](https://schloss-gaienhofen.de/schule-als-lebensraum/) und vom [Sport](https://schloss-gaienhofen.de/sport/) lieferten Details für die Innenräume. Die Räume, Türen und Wege im Spiel sind frei gestaltet und bilden keinen realen Gebäudeplan ab. Figuren und Geschichte sind erfunden. Das Spiel ist ein unabhängiges Freizeitprojekt ohne Verbindung zur Schule oder zu Rockstar Games.
