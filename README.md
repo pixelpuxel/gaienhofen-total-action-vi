@@ -8,7 +8,7 @@
 
 ZIP entpacken, **Gaienhofen Total Action VI.exe** öffnen und mit **W** loslaufen. Du spielst offline, ohne Launcher oder Anmeldung.
 
-[Spielszenen ansehen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Gameplay.mp4) · [Mac mit M-Chip](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) · [Installation per KI](#installation-per-ki) · [Unreal-Projekt](#unreal-engine)
+[Spielszenen ansehen](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Gameplay.mp4) · [Mac mit M-Chip](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) · [iPhone](#spielen-auf-dem-iphone) · [Installation per KI](#installation-per-ki) · [Unreal-Projekt](#unreal-engine)
 
 ## Licht an! Premiere im AD-Saal
 
@@ -71,6 +71,26 @@ Die EXE ist ein eigenständiges Direct3D-Spiel. Sie braucht keine Installation m
 
 Entpacke die [Mac-ZIP](https://github.com/pixelpuxel/gaienhofen-total-action-vi/releases/latest/download/Gaienhofen-Total-Action-VI-macOS-arm64.zip) und ziehe **Gaienhofen Total Action VI** in den Programme-Ordner. Die Metal-App ist für Apple Silicon ab macOS 13 gebaut. Sie ist lokal signiert und nicht von Apple notarisiert. Falls macOS den Start blockiert, lass den Schutz eingeschaltet. Du kannst sie mit Xcode aus dem Quellcode bauen.
 
+## Spielen auf dem iPhone
+
+Auf dem iPhone läuft **Licht an!** ab iOS 16 im Querformat. Die interne Beta setzt eine persönliche TestFlight-Einladung voraus. Öffne die Einladung auf dem iPhone, nimm sie in TestFlight an und tippe bei **Gaienhofen Total Action VI** auf **Installieren**. Auf dem Home-Bildschirm heißt die App **Gaienhofen VI**.
+
+![Projektor im AD-Saal mit Touch-Steuerung](docs/images/iphone/AD-Saal.jpg)
+
+- Zieh den Stick links zum Laufen. Am äußeren Rand sprintest du.
+- Wische rechts, um dich umzusehen. Tippe auf den Pfeil oben, um zum nächsten Ziel zu schauen.
+- Geh im AD-Saal in den goldenen Ring und tippe rechts auf **Prüfen**. Hinter dem Projektor wartet die Filmklappe.
+- Beim Korbwurf und im Schloss zählt das Timing. Tippe, sobald der Punkt im grünen Feld ist.
+- In der Jolle ziehst du den Stick nach oben und lenkst seitlich. Bremse am Steg und tippe im Zielkreis auf **Anlegen**.
+- Oben rechts findest du Karte und Pause. **Befreien** setzt dich zurück, wenn du feststeckst.
+
+| Turnhalle | Schlossbrücke |
+| --- | --- |
+| ![Korbleger](docs/images/iphone/Turnhalle.jpg) | ![Über die Brücke](docs/images/iphone/Schlossbruecke.jpg) |
+| ![Segel-AG](docs/images/iphone/Segeln.jpg) | ![Premiere im AD-Saal](docs/images/iphone/Premiere.jpg) |
+
+Alle iPhone-Bilder stammen aus der App im iPhone-17-Pro-Simulator.
+
 ## Installation per KI
 
 Kopiere den folgenden Auftrag in einen Agenten, der auf deinem Computer Programme installieren darf.
@@ -112,7 +132,7 @@ Starte sonst das Spiel und zeig mir die Steuerung für die erste Mission.
 | **F11** | Vollbild in der Windows-App |
 | **I** / **Esc** | Intro erneut abspielen / beenden |
 
-Windows und Mac speichern Bestzeit und Taler lokal. In Unreal gelten sie für die laufende Sitzung.
+Windows, Mac und iPhone speichern Bestzeit und Taler lokal. In Unreal gelten sie für die laufende Sitzung.
 
 ## Rundgang am See
 
@@ -144,6 +164,8 @@ Entpacke den Quellcode aus dem [Release](https://github.com/pixelpuxel/gaienhofe
 
 - **Windows x64** · Installiere Visual Studio 2022 oder die Build Tools mit „Desktopentwicklung mit C++“ und dem Windows SDK. Starte `Windows\build.cmd`. Die EXE liegt danach in `Windows\Build`. Mit `Windows\build.cmd test` laufen auch die Streckentests und eine Direct3D-Testfahrt mit Bildschirmaufnahmen der Innenräume. [Windows-Testläufe auf GitHub](https://github.com/pixelpuxel/gaienhofen-total-action-vi/actions/workflows/windows.yml)
 - **Apple Silicon** · Führe mit Xcode und den Metal-Werkzeugen `./Mac/build.sh` im Projektordner aus. Die App liegt danach direkt neben dem Projekt.
+
+- **iPhone** · Öffne [Gaienhofen.xcodeproj](iOS/Gaienhofen.xcodeproj) in Xcode. Wähle das Schema Gaienhofen und einen iPhone-Simulator und starte mit ⌘R. Für einen eigenen Geräte-Build wählst du dein Team und eine eigene Bundle-ID. Die App verwendet die gemeinsame C++-Spiellogik und den Metal-Shader der Mac-Version. Für den automatischen Durchlauf setze im Debug-Schema unter Run → Arguments die Umgebungsvariable `SEE_TEST` auf `63`. Im App-Container protokolliert `tmp/route.txt` den letzten Missionsschritt und den Eingabetest. Entferne die Variable für normales Spielen.
 
 ## Unreal Engine
 

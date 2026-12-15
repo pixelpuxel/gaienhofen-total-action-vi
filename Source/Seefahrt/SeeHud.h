@@ -170,9 +170,9 @@ struct Overlay {
                     float a=y+60+30.5f*i;
                     label(34,a-9,14,gold,number(i+1));
                     label(63,a-9,14,paper,text[i]);
-                    V q=markers[i]-g.eye;
-                    float k=W*.595f/q.dot(forward);
-                    float px=W*.5f+q.dot(side)*k,py=H*.5f-q.dot(vertical)*k;
+                    V markerOffset=markers[i]-g.eye;
+                    float k=W*.595f/markerOffset.dot(forward);
+                    float px=W*.5f+markerOffset.dot(side)*k,py=H*.5f-markerOffset.dot(vertical)*k;
                     if(px>237&&px<W-14&&py>17&&py<H-75){
                         dot(px,py,13,ink);label(px-(i>8?8:4),py-9,14,gold,number(i+1));
                     }
